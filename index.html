@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub — Botanical Matcha & Focus Cafe</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font chữ nghệ thuật Fraunces, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        matcha: {
+                            50: '#F2F6F1',
+                            100: '#E2ECE0',
+                            200: '#C5D8C1',
+                            500: '#5C7C58',
+                            600: '#466343',
+                            700: '#354C33',
+                            800: '#263825',
+                            900: '#182417',
+                        },
+                        paper: {
+                            50: '#FCFBF7',
+                            100: '#F7F3E9',
+                            200: '#EDE5D4',
+                            300: '#DFD3BC',
+                        },
+                        terracotta: {
+                            400: '#E07A5F',
+                            500: '#C85A3B',
+                        }
+                    },
+                    boxShadow: {
+                        'paper': '0 6px 24px -4px rgba(53, 76, 51, 0.08)',
+                        'dock': '0 12px 32px -6px rgba(38, 56, 37, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4EFE4;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(197, 216, 193, 0.45) 0px, transparent 45%),
+                radial-gradient(at 90% 15%, rgba(224, 122, 95, 0.14) 0px, transparent 45%),
+                radial-gradient(at 80% 85%, rgba(197, 216, 193, 0.4) 0px, transparent 50%),
+                radial-gradient(#D9CEB8 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+            color: #263825;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            top: 0px !important;
+        }
+
+        /* Ẩn Google Translate Banner mặc định */
+        .goog-te-banner-frame.skiptranslate,
+        .goog-te-gadget-icon,
+        #goog-gt-tt,
+        .goog-te-balloon-frame,
+        iframe.skiptranslate {
+            display: none !important;
+        }
+        .goog-text-highlight {
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+
+        /* Dark Forest Matcha Mode */
+        body.dark {
+            background-color: #131B14;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(53, 76, 51, 0.35) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(200, 90, 59, 0.12) 0px, transparent 50%),
+                radial-gradient(#243225 1px, transparent 1px);
+            color: #EBF1EA;
+        }
+        body.dark .bento-card {
+            background-color: #1B251C;
+            border-color: #2B3A2C;
+            color: #EBF1EA;
+        }
+        body.dark .sub-surface {
+            background-color: #233024;
+            border-color: #324434;
+            color: #E3ECE2;
+        }
+        body.dark .sub-surface:hover {
+            background-color: #2B3B2D;
+        }
+        body.dark .top-dock,
+        body.dark .bottom-audio-dock {
+            background-color: rgba(24, 34, 25, 0.92);
+            border-color: #2F4030;
+        }
+        body.dark .text-heading {
+            color: #F4F8F3;
+        }
+        body.dark .text-muted-matcha {
+            color: #9EB19D;
+        }
+        body.dark .input-matcha {
+            background-color: #233024;
+            border-color: #364938;
+            color: #FFFFFF;
+        }
+
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B8CBB5;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5C7C58;
+        }
+
+        /* Thanh trượt âm lượng phong cách gỗ & matcha */
+        input[type="range"].matcha-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: #DCE6DA;
+            outline: none;
+        }
+        input[type="range"].matcha-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #466343;
+            cursor: pointer;
+            border: 2px solid #FCFBF7;
+            box-shadow: 0 2px 6px rgba(38, 56, 37, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].matcha-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+        }
+
+        /* Sóng nhạc Equalizer */
+        @keyframes eqWave {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 999px;
+            background: currentColor;
+            animation: eqWave 0.85s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+
+        /* Hiệu ứng lá trà & mưa rơi nhẹ trên nền khi bật âm thanh mưa */
+        #rain-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 35;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        #rain-canvas.active {
+            opacity: 0.55;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-28 font-sans antialiased selection:bg-[#C5D8C1] selection:text-[#182417]">
+
+    <!-- Canvas hiệu ứng hạt mưa rơi nhẹ nhàng -->
+    <canvas id="rain-canvas"></canvas>
+
+    <!-- Container ẩn cho Google Translate Engine -->
+    <div id="google_translate_element" class="hidden"></div>
+
+    <!-- ===================================================================== -->
+    <!-- THANH ĐIỀU HƯỚNG DẠNG DOCK NỔI PHÍA TRÊN (TOP NAVIGATION DOCK)        -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 px-3 sm:px-6 pt-3 pb-2">
+        <div class="top-dock max-w-[1400px] mx-auto bg-[#FCFBF7]/90 backdrop-blur-md border border-[#E2D9C8] rounded-[24px] px-4 py-2.5 shadow-paper flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Trái: Thương hiệu Botanical Matcha -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#466343] to-[#6B8E67] text-[#FCFBF7] flex items-center justify-center shadow-sm">
+                    <i data-lucide="sprout" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-serif text-xl font-bold tracking-tight text-heading notranslate">StudyHub</span>
+                        <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-wider bg-[#E2ECE0] text-[#354C33] px-2 py-0.5 rounded-full">Matcha Cafe</span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-muted-matcha hidden sm:block">Tĩnh tâm học tập • Gieo mầm tri thức</p>
+                </div>
+            </div>
+
+            <!-- Giữa: Menu điều hướng dạng viên thuốc (Pill Dock) -->
+            <nav id="top-nav" class="flex items-center gap-1 bg-[#F2EDE2] dark:bg-[#233024] p-1 rounded-2xl overflow-x-auto max-w-full order-3 lg:order-2 w-full lg:w-auto justify-between lg:justify-center">
+                <button onclick="showPage('home', this)" class="nav-btn active flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#466343] text-white font-bold text-xs sm:text-sm shadow-xs transition-all shrink-0">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    <span>Không gian chính</span>
+                </button>
+                <button onclick="showPage('calendar', this)" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-[#4B5E49] dark:text-[#B4C5B3] hover:bg-white/60 font-semibold text-xs sm:text-sm transition-all shrink-0">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    <span>Lịch học</span>
+                </button>
+                <button onclick="showPage('tasks', this)" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-[#4B5E49] dark:text-[#B4C5B3] hover:bg-white/60 font-semibold text-xs sm:text-sm transition-all shrink-0">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Nhiệm vụ</span>
+                </button>
+                <button onclick="showPage('library', this)" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-[#4B5E49] dark:text-[#B4C5B3] hover:bg-white/60 font-semibold text-xs sm:text-sm transition-all shrink-0">
+                    <i data-lucide="book-marked" class="w-4 h-4"></i>
+                    <span>Tài liệu</span>
+                </button>
+                <button onclick="showPage('analytics', this)" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-[#4B5E49] dark:text-[#B4C5B3] hover:bg-white/60 font-semibold text-xs sm:text-sm transition-all shrink-0">
+                    <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                    <span>Thống kê</span>
+                </button>
+                <button onclick="showPage('settings', this)" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-[#4B5E49] dark:text-[#B4C5B3] hover:bg-white/60 font-semibold text-xs sm:text-sm transition-all shrink-0">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    <span>Cài đặt</span>
+                </button>
+            </nav>
+
+            <!-- Phải: Tìm kiếm nhanh, Streak & Level XP, Ngôn ngữ, Thông báo, Hồ sơ -->
+            <div class="flex items-center gap-2 order-2 lg:order-3">
+                <!-- Ô tìm kiếm gọn -->
+                <div class="relative hidden xl:block w-48">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-muted-matcha absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="searchContent(this.value)" placeholder="Tìm nhiệm vụ..."
+                        class="input-matcha w-full bg-[#F5F0E6] text-xs text-heading placeholder-[#8A9A89] pl-9 pr-3 py-2 rounded-full border border-[#E2D9C8] focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                </div>
+
+                <!-- Badge Streak & Level XP -->
+                <div class="hidden sm:flex items-center gap-2 bg-[#F2F6F1] dark:bg-[#233024] border border-[#D4E2D1] dark:border-[#324434] px-3 py-1.5 rounded-full">
+                    <span class="text-xs font-extrabold text-[#C85A3B] flex items-center gap-1 notranslate" title="Chuỗi ngày học liên tiếp">
+                        🔥 <span id="streakCountBadge">0 ngày</span>
+                    </span>
+                    <span class="w-px h-3.5 bg-[#D4E2D1]"></span>
+                    <span id="userLevelBadge" class="text-[11px] font-black text-[#354C33] dark:text-[#C5D8C1] notranslate">Lv.1</span>
+                    <div class="w-12 h-1.5 bg-[#DCE6DA] rounded-full overflow-hidden">
+                        <div id="xpProgressBar" class="h-full bg-[#466343] rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Nút Chọn Ngôn Ngữ Toàn Cầu -->
+                <button onclick="openLanguageModal()" title="Đổi ngôn ngữ (135+ ngôn ngữ)"
+                    class="notranslate h-9 px-3 rounded-full bg-[#F5F0E6] dark:bg-[#233024] hover:bg-[#E8E0D0] border border-[#E2D9C8] dark:border-[#324434] flex items-center gap-1.5 text-xs font-bold text-heading transition-all">
+                    <span id="headerLangFlag" class="text-sm leading-none">🇻🇳</span>
+                    <span id="headerLangName" class="hidden md:inline max-w-[76px] truncate">Tiếng Việt</span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted-matcha"></i>
+                </button>
+
+                <!-- Nút Chế độ Sáng / Tối nhanh -->
+                <button onclick="toggleDark()" title="Chuyển giao diện Sáng / Tối"
+                    class="w-9 h-9 rounded-full bg-[#F5F0E6] dark:bg-[#233024] hover:bg-[#E8E0D0] border border-[#E2D9C8] dark:border-[#324434] flex items-center justify-center text-[#466343] dark:text-[#C5D8C1] transition-all">
+                    <i data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Chuông thông báo -->
+                <div class="relative">
+                    <button onclick="toggleNotifications()" class="w-9 h-9 rounded-full bg-[#F5F0E6] dark:bg-[#233024] hover:bg-[#E8E0D0] border border-[#E2D9C8] dark:border-[#324434] flex items-center justify-center text-[#466343] dark:text-[#C5D8C1] transition-all">
+                        <i data-lucide="bell" class="w-4 h-4"></i>
+                    </button>
+                    <div id="notif-dropdown" class="bento-card hidden absolute right-0 mt-2 w-72 bg-[#FCFBF7] rounded-2xl shadow-xl border border-[#E2D9C8] p-4 z-50">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-[#EDE5D4]">
+                            <span class="text-xs font-extrabold text-heading">Thông báo học tập (0)</span>
+                        </div>
+                        <div class="py-4 text-center text-xs text-muted-matcha">
+                            Không gian yên tĩnh, chưa có thông báo mới 🍃
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avatar Hồ sơ -->
+                <button onclick="showPage('settings')" class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-[#E2ECE0] dark:bg-[#263825] hover:opacity-90 transition-all">
+                    <div class="w-7 h-7 rounded-full bg-[#466343] text-white flex items-center justify-center text-xs font-extrabold">
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <span id="headerUserName" class="hidden sm:inline text-xs font-extrabold text-[#263825] dark:text-[#E2ECE0] max-w-[90px] truncate">Học sinh</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- KHU VỰC NỘI DUNG CHÍNH BENTO GRID                                     -->
+    <!-- ===================================================================== -->
+    <main class="max-w-[1400px] mx-auto px-3 sm:px-6 pt-3 flex flex-col gap-5">
+
+        <!-- ================================================================= -->
+        <!-- TRANG 1: KHÔNG GIAN CHÍNH (BENTO GRID DASHBOARD)                  -->
+        <!-- ================================================================= -->
+        <section id="page-home" class="page-section flex flex-col gap-5">
+
+            <!-- HÀNG BENTO 1: HERO CAFE WELCOME (8 CỘT) + ĐỒNG HỒ BẤM GIỜ (4 CỘT) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+                <!-- Thẻ Chào mừng Warm Paper & Botanical Illustration -->
+                <div class="lg:col-span-8 bento-card bg-[#FCFBF7] rounded-[28px] p-6 sm:p-7 border border-[#E5DEC9] shadow-paper relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                    <!-- Họa tiết lá botanical mờ góc phải -->
+                    <svg class="absolute -right-6 -bottom-8 w-56 h-56 text-[#E2ECE0] dark:text-[#233224] pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+                        <path d="M100 180C100 120 140 70 190 40C170 100 140 150 100 180Z"/>
+                        <path d="M95 170C70 120 30 90 10 50C55 75 85 115 95 170Z"/>
+                        <circle cx="150" cy="145" r="24" opacity="0.5"/>
+                    </svg>
+
+                    <div class="relative z-10 flex-1">
+                        <div class="inline-flex items-center gap-2 bg-[#F2F6F1] dark:bg-[#233024] border border-[#D4E2D1] dark:border-[#324434] px-3.5 py-1 rounded-full text-xs font-bold text-[#466343] dark:text-[#B9D1B6] mb-3">
+                            <span class="w-2 h-2 rounded-full bg-[#E07A5F]"></span>
+                            <span id="todayDateLabel">Hôm nay là một ngày tuyệt vời để bắt đầu!</span>
+                        </div>
+
+                        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-heading leading-snug">
+                            <span id="bannerGreeting">Xin chào! Chúc bạn học tập tốt</span> 🌿
+                        </h1>
+
+                        <!-- Hộp trích dẫn động lực có nút đổi -->
+                        <div class="mt-3 flex items-center gap-2.5 max-w-xl">
+                            <p id="dailyQuoteText" class="text-xs sm:text-sm text-muted-matcha italic leading-relaxed">
+                                “Từng trang ghi chép nhỏ hôm nay sẽ nở hoa thành thành quả rực rỡ ngày mai.”
+                            </p>
+                            <button onclick="nextInspirationQuote()" title="Đổi câu truyền cảm hứng"
+                                class="w-7 h-7 rounded-full bg-[#F2EDE2] dark:bg-[#233024] hover:bg-[#E2ECE0] text-[#466343] dark:text-[#C5D8C1] flex items-center justify-center shrink-0 transition-transform active:rotate-180">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Thanh công cụ chuyển nhanh -->
+                        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                            <button onclick="showPage('tasks')" class="bg-[#466343] hover:bg-[#354C33] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs flex items-center gap-2 transition-all">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Thêm nhiệm vụ</span>
+                            </button>
+                            <button onclick="showPage('calendar')" class="bg-[#F2EDE2] dark:bg-[#233024] hover:bg-[#E5DEC9] text-heading text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all">
+                                <i data-lucide="calendar-plus" class="w-4 h-4 text-[#C85A3B]"></i>
+                                <span>Đặt lịch học</span>
+                            </button>
+                            <button onclick="openFocusStudioDrawer()" class="bg-[#FDF2EE] dark:bg-[#2E2320] hover:bg-[#F9E2DA] text-[#C85A3B] dark:text-[#E9967A] border border-[#F3D3C8] dark:border-[#4A322B] text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all">
+                                <i data-lucide="headphones" class="w-4 h-4"></i>
+                                <span>Mở Focus Audio & Link nhạc</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Minh họa tách Matcha Latte & Sổ tay -->
+                    <div class="hidden sm:flex flex-col items-center justify-center relative z-10 bg-[#F7F3E9] dark:bg-[#233024] border border-[#E6DEC8] dark:border-[#324434] p-4 rounded-2xl w-44 shrink-0 text-center">
+                        <svg class="w-24 h-24 mb-1" viewBox="0 0 120 120" fill="none">
+                            <!-- Khói ấm -->
+                            <path d="M46 28C46 22 52 20 50 14" stroke="#8FA88C" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M62 26C62 20 68 18 66 12" stroke="#8FA88C" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M76 29C76 23 82 21 80 15" stroke="#8FA88C" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Đĩa lót gỗ -->
+                            <ellipse cx="60" cy="94" rx="42" ry="8" fill="#D4B895" stroke="#5A4632" stroke-width="2"/>
+                            <!-- Tách gốm -->
+                            <path d="M30 46H90L84 82C82 90 74 94 60 94C46 94 38 90 36 82L30 46Z" fill="#FCFBF7" stroke="#354C33" stroke-width="2.5"/>
+                            <!-- Quai tách -->
+                            <path d="M89 54C99 54 102 68 87 74" stroke="#354C33" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Bề mặt trà Matcha -->
+                            <ellipse cx="60" cy="46" rx="30" ry="7" fill="#6B8E67" stroke="#354C33" stroke-width="2"/>
+                            <!-- Latte art trái tim -->
+                            <path d="M60 49C56 46 53 43 56 41C58 40 60 42 60 43C60 42 62 40 64 41C67 43 64 46 60 49Z" fill="#FCFBF7"/>
+                        </svg>
+                        <span class="font-serif italic text-xs font-bold text-heading">“Stay focused, sip slow”</span>
+                        <span class="text-[10px] font-bold text-[#C85A3B] mt-0.5 notranslate" id="userXpText">0 XP tích lũy</span>
+                    </div>
+                </div>
+
+                <!-- Thẻ Đồng Hồ Đếm Giờ Học Không Giới Hạn (Stopwatch Card) -->
+                <div class="lg:col-span-4 bento-card bg-gradient-to-br from-[#2B3E2A] to-[#1E2C1D] text-[#FCFBF7] rounded-[28px] p-6 border border-[#3E563D] shadow-paper flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-[#6B8E67]/20 pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[#A8C9A4]">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-bold text-sm text-white">Đồng hồ tập trung</h3>
+                                <p class="text-[11px] text-[#B8CBB5]">Không giới hạn thời gian</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-extrabold bg-[#E07A5F]/25 text-[#F4A28C] border border-[#E07A5F]/40 px-2.5 py-1 rounded-full">
+                            ∞ Stopwatch
+                        </span>
+                    </div>
+
+                    <div class="my-4 text-center">
+                        <div id="stopwatch-display" class="font-mono text-4xl sm:text-[42px] font-extrabold tracking-wider text-white notranslate">
+                            00:00:00
+                        </div>
+                        <p class="text-xs text-[#B8CBB5] mt-1.5">
+                            Hôm nay đã học: <strong id="todayStudyTimeQuick" class="text-[#E2ECE0]">0 phút</strong>
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-2.5">
+                        <button id="stopwatch-toggle-btn" onclick="toggleStopwatch()"
+                            class="flex-1 h-11 rounded-xl bg-[#E07A5F] hover:bg-[#C85A3B] text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition-all active:scale-95">
+                            <i id="stopwatch-icon" data-lucide="play" class="w-4 h-4 fill-white"></i>
+                            <span id="stopwatch-btn-label">Bắt đầu</span>
+                        </button>
+                        <button onclick="saveStudySession()" title="Lưu phiên học"
+                            class="h-11 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95">
+                            <i data-lucide="bookmark-check" class="w-4 h-4 text-[#A8C9A4]"></i>
+                            <span>Lưu phiên</span>
+                        </button>
+                        <button onclick="resetStopwatch()" title="Đặt lại về 00:00:00"
+                            class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-[#D4E2D1] flex items-center justify-center transition-all active:scale-95">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HÀNG BENTO 2: LỊCH TUẦN (4 CỘT) + NHIỆM VỤ (5 CỘT) + TIẾN ĐỘ & MỤC TIÊU (3 CỘT) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+                <!-- CỘT 1 (4 cột): Lịch học tuần này & Buổi học sắp tới -->
+                <div class="lg:col-span-4 flex flex-col gap-5">
+                    <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-5 border border-[#E5DEC9] shadow-paper flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-[#E2ECE0] dark:bg-[#233024] text-[#466343] dark:text-[#B8CBB5] flex items-center justify-center">
+                                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-extrabold text-base text-heading leading-tight">Lịch học tuần này</h3>
+                                        <p id="weekRangeLabel" class="text-[11px] font-bold text-muted-matcha notranslate"></p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="changeCalendarWeek(-1)" title="Tuần trước" class="w-7 h-7 rounded-full hover:bg-[#E2ECE0] text-heading flex items-center justify-center transition-colors">
+                                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="changeCalendarWeek(1)" title="Tuần sau" class="w-7 h-7 rounded-full hover:bg-[#E2ECE0] text-heading flex items-center justify-center transition-colors">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="showPage('calendar')" class="ml-1 text-xs font-extrabold text-[#466343] dark:text-[#A8C9A4] hover:underline">+ Thêm</button>
+                                </div>
+                            </div>
+
+                            <!-- Hàng chọn ngày T2 - CN -->
+                            <div id="week-days-row" class="grid grid-cols-7 gap-1 text-center mb-4 select-none"></div>
+
+                            <!-- Danh sách lịch học / sự kiện trong tuần -->
+                            <div id="dashboardClassesList" class="space-y-2.5">
+                                <div class="text-center py-6 text-xs font-semibold text-muted-matcha">
+                                    Chưa có lịch học nào trong tuần.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buổi học sắp tới -->
+                        <div class="mt-5 pt-4 border-t border-[#EDE5D4] dark:border-[#2B3A2C]">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-xs font-extrabold text-heading flex items-center gap-1.5">
+                                    <i data-lucide="clock-3" class="w-3.5 h-3.5 text-[#C85A3B]"></i>
+                                    <span>Buổi học sắp tới</span>
+                                </span>
+                                <button onclick="showPage('calendar')" class="text-[11px] font-bold text-[#466343] dark:text-[#A8C9A4] hover:underline">Xem tất cả →</button>
+                            </div>
+                            <div id="upcomingClassesList" class="space-y-2">
+                                <div class="text-center py-3 text-xs font-semibold text-muted-matcha">
+                                    Chưa có buổi học sắp tới.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CỘT 2 (5 cột): Danh sách nhiệm vụ & Thêm nhanh nhiệm vụ -->
+                <div class="lg:col-span-5 flex flex-col gap-5">
+                    <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-5 border border-[#E5DEC9] shadow-paper flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-3.5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-[#FDF2EE] dark:bg-[#2E2320] text-[#C85A3B] flex items-center justify-center">
+                                    <i data-lucide="list-todo" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-extrabold text-base text-heading">Danh sách nhiệm vụ (<span id="totalTasks" class="notranslate">0</span>)</h3>
+                            </div>
+                            <button onclick="showPage('tasks')" class="flex items-center gap-1 bg-[#E2ECE0] dark:bg-[#233024] hover:bg-[#D2E2CF] text-[#354C33] dark:text-[#C5D8C1] px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Thêm mới</span>
+                            </button>
+                        </div>
+
+                        <!-- Các tab lọc nhiệm vụ -->
+                        <div class="flex items-center gap-2 mb-4 flex-wrap">
+                            <button onclick="setTaskFilter('all', this)" class="task-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#466343] text-white transition-all">
+                                Tất cả
+                            </button>
+                            <button onclick="setTaskFilter('pending', this)" class="task-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F2EDE2] text-[#4B5E49] hover:bg-[#E5DEC9] transition-all">
+                                Chưa hoàn thành
+                            </button>
+                            <button onclick="setTaskFilter('completed', this)" class="task-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F2EDE2] text-[#4B5E49] hover:bg-[#E5DEC9] transition-all">
+                                Đã hoàn thành
+                            </button>
+                        </div>
+
+                        <!-- Danh sách công việc trên Dashboard -->
+                        <div id="dashboardTasks" class="space-y-2.5 overflow-y-auto max-h-[340px] pr-1 flex-1">
+                            <div class="text-center py-12 text-xs font-semibold text-muted-matcha">
+                                Chưa có nhiệm vụ nào.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CỘT 3 (3 cột): Tiến độ học tập (Donut) + Mục tiêu + Công cụ nhanh -->
+                <div class="lg:col-span-3 flex flex-col gap-5">
+
+                    <!-- Card Tiến độ học tập -->
+                    <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-5 border border-[#E5DEC9] shadow-paper">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <h3 class="font-extrabold text-sm sm:text-base text-heading flex items-center gap-2">
+                                <i data-lucide="pie-chart" class="w-4 h-4 text-[#466343]"></i>
+                                <span>Tiến độ học tập</span>
+                            </h3>
+                            <span class="bg-[#E2ECE0] text-[#354C33] text-[11px] font-bold px-2.5 py-0.5 rounded-full">Hôm nay</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <!-- Biểu đồ tròn Donut SVG -->
+                            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="38" fill="none" stroke="#E4ECE2" stroke-width="11"/>
+                                    <circle id="donut-circle" cx="50" cy="50" r="38" fill="none" stroke="#466343" stroke-width="11"
+                                        stroke-dasharray="238.76" stroke-dashoffset="238.76" stroke-linecap="round" class="transition-all duration-500"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                    <span id="percentage" class="text-lg font-black text-heading leading-none notranslate">0%</span>
+                                    <span class="text-[9px] font-bold text-muted-matcha mt-0.5">Xong</span>
+                                </div>
+                            </div>
+
+                            <!-- Chú thích & Biểu đồ cột mini T2-CN -->
+                            <div class="flex-1 flex flex-col justify-between gap-2.5">
+                                <div class="space-y-1 text-[11px]">
+                                    <div class="flex items-center justify-between">
+                                        <span class="flex items-center gap-1.5 text-muted-matcha font-semibold">
+                                            <span class="w-2 h-2 rounded-full bg-[#466343]"></span>Đã xong
+                                        </span>
+                                        <span id="completedTasks" class="font-extrabold text-heading notranslate">0</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="flex items-center gap-1.5 text-muted-matcha font-semibold">
+                                            <span class="w-2 h-2 rounded-full bg-[#E07A5F]"></span>Còn lại
+                                        </span>
+                                        <span id="remainingTasks" class="font-extrabold text-heading notranslate">0</span>
+                                    </div>
+                                </div>
+
+                                <div class="pt-1 border-t border-[#EDE5D4]">
+                                    <div id="miniWeekStudyBars" class="flex items-end justify-between h-11 gap-1 px-0.5"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Mục tiêu của bạn -->
+                    <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-5 border border-[#E5DEC9] shadow-paper">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-extrabold text-sm sm:text-base text-heading flex items-center gap-2">
+                                <i data-lucide="target" class="w-4 h-4 text-[#C85A3B]"></i>
+                                <span>Mục tiêu của bạn</span>
+                            </h3>
+                            <button onclick="openGoalModal()" class="text-xs font-extrabold text-[#466343] dark:text-[#A8C9A4] hover:underline">+ Thêm</button>
+                        </div>
+
+                        <div id="dashboardGoalsList" class="space-y-3">
+                            <div class="text-center py-3 text-xs font-semibold text-muted-matcha">
+                                Chưa có mục tiêu nào (0%).
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Công cụ nhanh -->
+                    <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-5 border border-[#E5DEC9] shadow-paper flex-1 flex flex-col justify-between">
+                        <h3 class="font-extrabold text-sm text-heading mb-3 flex items-center gap-2">
+                            <i data-lucide="compass" class="w-4 h-4 text-[#466343]"></i>
+                            <span>Lối tắt học tập</span>
+                        </h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="showPage('tasks')" class="sub-surface bg-[#F5F0E6] hover:bg-[#466343] hover:text-white p-2.5 rounded-2xl flex items-center gap-2 text-left transition-all group">
+                                <i data-lucide="pen-tool" class="w-4 h-4 text-[#466343] group-hover:text-white shrink-0"></i>
+                                <span class="text-[11px] font-bold leading-tight">Nhiệm vụ</span>
+                            </button>
+                            <button onclick="showPage('calendar')" class="sub-surface bg-[#F5F0E6] hover:bg-[#466343] hover:text-white p-2.5 rounded-2xl flex items-center gap-2 text-left transition-all group">
+                                <i data-lucide="calendar" class="w-4 h-4 text-[#C85A3B] group-hover:text-white shrink-0"></i>
+                                <span class="text-[11px] font-bold leading-tight">Lịch học</span>
+                            </button>
+                            <button onclick="showPage('library')" class="sub-surface bg-[#F5F0E6] hover:bg-[#466343] hover:text-white p-2.5 rounded-2xl flex items-center gap-2 text-left transition-all group">
+                                <i data-lucide="folder-open" class="w-4 h-4 text-[#466343] group-hover:text-white shrink-0"></i>
+                                <span class="text-[11px] font-bold leading-tight">Tài liệu</span>
+                            </button>
+                            <button onclick="showPage('analytics')" class="sub-surface bg-[#F5F0E6] hover:bg-[#466343] hover:text-white p-2.5 rounded-2xl flex items-center gap-2 text-left transition-all group">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4 text-[#C85A3B] group-hover:text-white shrink-0"></i>
+                                <span class="text-[11px] font-bold leading-tight">Thống kê</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TRANG 2: LỊCH HỌC                                                 -->
+        <!-- ================================================================= -->
+        <section id="page-calendar" class="page-section hidden flex-col gap-5">
+            <h2 class="font-serif text-2xl font-bold text-heading">📅 Lịch học của tôi</h2>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                <h3 class="font-extrabold text-base text-heading mb-4">Thêm lịch học mới</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <input id="className" type="text" placeholder="Tên môn học (VD: Toán, Tiếng Anh)"
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                    <input id="classDate" type="date"
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                    <input id="classTime" type="text" placeholder="Giờ học (VD: 07:30 - 09:00)"
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                    <button onclick="addClass()" class="bg-[#466343] hover:bg-[#354C33] text-white font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-xs transition-all">
+                        + Thêm lịch
+                    </button>
+                </div>
+            </div>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                <h3 class="font-extrabold text-base text-heading mb-4">Danh sách lịch học</h3>
+                <div id="classList" class="space-y-3">
+                    <p class="text-sm text-muted-matcha">Chưa có lịch học nào.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TRANG 3: NHIỆM VỤ                                                 -->
+        <!-- ================================================================= -->
+        <section id="page-tasks" class="page-section hidden flex-col gap-5">
+            <h2 class="font-serif text-2xl font-bold text-heading">☑️ Quản lý nhiệm vụ</h2>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                <h3 class="font-extrabold text-base text-heading mb-4">Thêm nhiệm vụ mới</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <input id="taskName" type="text" placeholder="Tên nhiệm vụ..."
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                    <input id="taskDeadline" type="date"
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                    <select id="taskPriority"
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                        <option value="Cao">Ưu tiên cao</option>
+                        <option value="Trung bình">Ưu tiên trung bình</option>
+                        <option value="Thấp">Ưu tiên thấp</option>
+                    </select>
+                    <button onclick="addTask()" class="bg-[#466343] hover:bg-[#354C33] text-white font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-xs transition-all">
+                        + Thêm nhiệm vụ
+                    </button>
+                </div>
+            </div>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                <h3 class="font-extrabold text-base text-heading mb-4">Danh sách công việc</h3>
+                <div id="taskList" class="space-y-2.5">
+                    <p class="text-sm text-muted-matcha">Chưa có nhiệm vụ nào.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TRANG 4: TÀI LIỆU                                                 -->
+        <!-- ================================================================= -->
+        <section id="page-library" class="page-section hidden flex-col gap-5">
+            <h2 class="font-serif text-2xl font-bold text-heading">📚 Thư viện tài liệu</h2>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 class="font-extrabold text-base text-heading">Lưu trữ tài liệu</h3>
+                    <div class="flex items-center gap-2 bg-[#F2EDE2] dark:bg-[#233024] p-1 rounded-full">
+                        <button type="button" id="docTypeLinkBtn" onclick="switchDocInputType('link')"
+                            class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-[#466343] text-white transition-all">
+                            🔗 Dán link tài liệu
+                        </button>
+                        <button type="button" id="docTypeFileBtn" onclick="switchDocInputType('file')"
+                            class="px-3.5 py-1 rounded-full text-xs font-extrabold text-[#4B5E49] dark:text-[#B4C5B3] transition-all">
+                            📁 Tải tệp lên
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                    <input id="fileName" type="text" placeholder="Tên tài liệu (VD: Đề cương Toán)..."
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+
+                    <input id="fileLinkInput" type="url" placeholder="Dán đường dẫn URL (https://...)..."
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+
+                    <input id="fileUpload" type="file"
+                        class="hidden input-matcha px-3 py-2 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-xs">
+
+                    <button onclick="addFile()" class="bg-[#466343] hover:bg-[#354C33] text-white font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-xs transition-all">
+                        + Lưu tài liệu
+                    </button>
+                </div>
+            </div>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                <h3 class="font-extrabold text-base text-heading mb-4">Tài liệu của tôi</h3>
+                <div id="fileList" class="space-y-3">
+                    <p class="text-sm text-muted-matcha">Chưa có tài liệu nào.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TRANG 5: THỐNG KÊ                                                 -->
+        <!-- ================================================================= -->
+        <section id="page-analytics" class="page-section hidden flex-col gap-5">
+            <h2 class="font-serif text-2xl font-bold text-heading">📊 Thống kê học tập</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                    <h3 class="text-xs font-bold text-muted-matcha mb-2">Tổng nhiệm vụ</h3>
+                    <div class="text-3xl font-black text-[#466343] dark:text-[#A8C9A4] notranslate" id="statTotal">0</div>
+                </div>
+                <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                    <h3 class="text-xs font-bold text-muted-matcha mb-2">Đã hoàn thành</h3>
+                    <div class="text-3xl font-black text-[#466343] dark:text-[#A8C9A4] notranslate" id="statDone">0</div>
+                </div>
+                <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                    <h3 class="text-xs font-bold text-muted-matcha mb-2">Tỷ lệ hoàn thành</h3>
+                    <div class="text-3xl font-black text-[#C85A3B] notranslate" id="statPercent">0%</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-5 border border-[#E5DEC9] shadow-paper">
+                    <div class="flex items-center gap-2 text-xs font-bold text-muted-matcha mb-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-[#466343]"></i>
+                        <span>Tổng thời gian học</span>
+                    </div>
+                    <div class="text-2xl font-black text-heading" id="statTotalStudyTime">0 phút</div>
+                </div>
+
+                <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-5 border border-[#E5DEC9] shadow-paper">
+                    <div class="flex items-center gap-2 text-xs font-bold text-muted-matcha mb-2">
+                        <i data-lucide="sun" class="w-4 h-4 text-[#C85A3B]"></i>
+                        <span>Thời gian học hôm nay</span>
+                    </div>
+                    <div class="text-2xl font-black text-heading" id="statTodayStudyTime">0 phút</div>
+                </div>
+
+                <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-5 border border-[#E5DEC9] shadow-paper">
+                    <div class="flex items-center gap-2 text-xs font-bold text-muted-matcha mb-2">
+                        <i data-lucide="layers" class="w-4 h-4 text-[#466343]"></i>
+                        <span>Số phiên học đã lưu</span>
+                    </div>
+                    <div class="text-2xl font-black text-heading notranslate" id="statSessionCount">0</div>
+                </div>
+
+                <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-5 border border-[#E5DEC9] shadow-paper">
+                    <div class="flex items-center gap-2 text-xs font-bold text-muted-matcha mb-2">
+                        <i data-lucide="trending-up" class="w-4 h-4 text-[#C85A3B]"></i>
+                        <span>Trung bình mỗi phiên</span>
+                    </div>
+                    <div class="text-2xl font-black text-heading" id="statAvgStudyTime">0 phút</div>
+                </div>
+            </div>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                <div class="mb-4">
+                    <h3 class="font-extrabold text-base text-heading">⏱️ Biểu đồ thời gian học trong tuần (T2 - CN)</h3>
+                    <p class="text-xs text-muted-matcha mt-0.5">Tự động cập nhật khi bạn nhấn "Lưu phiên" ở đồng hồ tập trung</p>
+                </div>
+                <div id="analyticsStudyChart" class="grid grid-cols-7 gap-3 items-end h-44 pt-6 px-2 border-b border-[#E5DEC9]"></div>
+            </div>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper">
+                <h3 class="font-extrabold text-base text-heading mb-2">Tiến độ mục tiêu chung</h3>
+                <p class="text-xs text-muted-matcha mb-3">Tỷ lệ hoàn thành nhiệm vụ học tập</p>
+                <div class="w-full h-3 bg-[#E2ECE0] rounded-full overflow-hidden mb-2">
+                    <div id="analyticsBar" class="h-full bg-gradient-to-r from-[#5C7C58] to-[#354C33] rounded-full transition-all duration-500" style="width:0%"></div>
+                </div>
+                <p id="analyticsText" class="text-xs font-extrabold text-[#466343] dark:text-[#A8C9A4]">0% hoàn thành</p>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TRANG 6: CÀI ĐẶT                                                  -->
+        <!-- ================================================================= -->
+        <section id="page-settings" class="page-section hidden flex-col gap-5">
+            <h2 class="font-serif text-2xl font-bold text-heading">⚙️ Cài đặt không gian</h2>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-extrabold text-base text-heading flex items-center gap-2">
+                        <i data-lucide="globe" class="w-4 h-4 text-[#466343]"></i>
+                        <span>Ngôn ngữ hiển thị toàn cầu</span>
+                    </h3>
+                    <p class="text-xs text-muted-matcha mt-1">Chuyển đổi StudyHub sang hơn 135+ ngôn ngữ trên khắp thế giới.</p>
+                </div>
+                <button onclick="openLanguageModal()" class="notranslate bg-[#E2ECE0] hover:bg-[#D2E2CF] text-[#263825] text-xs font-extrabold px-4 py-2.5 rounded-full flex items-center gap-2 transition-all">
+                    <span id="settingLangFlag" class="text-base leading-none">🇻🇳</span>
+                    <span id="settingLangLabel">Tiếng Việt (Vietnamese)</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper space-y-4">
+                <h3 class="font-extrabold text-base text-heading">Thông tin cá nhân</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+                    <input id="settingDisplayName" type="text" placeholder="Tên hiển thị (VD: Minh Anh)"
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                    <input id="settingEmail" type="text" placeholder="Email của bạn"
+                        class="input-matcha px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                </div>
+                <button onclick="saveProfileSettings()" class="bg-[#466343] hover:bg-[#354C33] text-white text-xs font-extrabold px-5 py-2.5 rounded-full transition-all">
+                    Lưu thông tin
+                </button>
+            </div>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-extrabold text-base text-heading">Giao diện & Dữ liệu</h3>
+                    <p class="text-xs text-muted-matcha mt-1">Chuyển đổi chế độ Warm Paper / Dark Forest Matcha hoặc đặt lại dữ liệu về 0.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleDark()" class="bg-[#466343] hover:bg-[#354C33] text-white text-xs font-extrabold px-5 py-2.5 rounded-full transition-all">
+                        🌲 Bật / Tắt Dark Forest Mode
+                    </button>
+                    <button onclick="resetAllData()" class="bg-[#FDF2EE] hover:bg-[#F9E2DA] text-[#C85A3B] text-xs font-extrabold px-4 py-2.5 rounded-full border border-[#F3D3C8] transition-all">
+                        🗑️ Xóa sạch dữ liệu về 0
+                    </button>
+                </div>
+            </div>
+
+            <div class="bento-card bg-[#FCFBF7] rounded-[28px] p-6 border border-[#E5DEC9] shadow-paper space-y-3">
+                <h3 class="font-extrabold text-base text-heading">Thông báo</h3>
+                <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+                    <input type="checkbox" checked class="accent-[#466343] w-4 h-4">
+                    <span>Nhắc nhở nhiệm vụ</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+                    <input type="checkbox" checked class="accent-[#466343] w-4 h-4">
+                    <span>Nhắc lịch học</span>
+                </label>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING COZY AUDIO DOCK (DƯỚI CÙNG MÀN HÌNH - MƯA, LOFI & DÁN LINK)   -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-3 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+        <div class="bottom-audio-dock max-w-[1160px] mx-auto bg-[#FCFBF7]/95 backdrop-blur-lg border border-[#D8CEBA] rounded-[24px] shadow-dock pointer-events-auto overflow-hidden transition-all duration-300">
+            
+            <!-- Ngăn mở rộng: Trình phát Dán Link Mọi Nền Tảng (YouTube, Spotify, SoundCloud, MP3...) -->
+            <div id="universalStudioDrawer" class="hidden border-b border-[#E5DEC9] dark:border-[#2F4030] p-4 bg-[#F7F3E9]/80 dark:bg-[#1D281E]/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-xl bg-[#466343] text-white flex items-center justify-center">
+                            <i data-lucide="radio" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-extrabold text-heading">Trình phát đa nền tảng (Không giới hạn thời lượng ∞)</h4>
+                            <p class="text-[11px] text-muted-matcha">Dán link YouTube (video/live 24/7/playlist), SoundCloud, Spotify, Mixcloud, Vimeo, hoặc link .mp3/Radio</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="detectedPlatformBadge" class="text-[10px] font-extrabold bg-[#E2ECE0] text-[#354C33] px-2.5 py-1 rounded-full">
+                            Tự động nhận diện link
+                        </span>
+                        <button onclick="toggleFocusStudioDrawer()" class="w-7 h-7 rounded-full hover:bg-black/5 flex items-center justify-center text-muted-matcha">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh nhập link + Nút Phát + Nút Lưu -->
+                <div class="flex flex-col sm:flex-row gap-2 mb-3">
+                    <input type="url" id="universalMediaUrl" oninput="previewPlatformType(this.value)"
+                        placeholder="Dán đường dẫn nhạc hoặc livestream từ bất kỳ nền tảng nào..."
+                        class="input-matcha flex-1 px-4 py-2 rounded-xl bg-white border border-[#D8CEBA] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="playUniversalLink()"
+                            class="flex-1 sm:flex-none bg-[#466343] hover:bg-[#354C33] text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition-all">
+                            <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i>
+                            <span>Phát ngay</span>
+                        </button>
+                        <button onclick="saveCustomMediaLink()" title="Lưu link yêu thích"
+                            class="bg-white dark:bg-[#233024] hover:bg-[#E2ECE0] text-heading font-bold text-xs px-3 py-2 rounded-xl border border-[#D8CEBA] dark:border-[#364938] flex items-center gap-1 transition-all">
+                            <i data-lucide="bookmark-plus" class="w-3.5 h-3.5 text-[#C85A3B]"></i>
+                            <span>Lưu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khung Player Nhúng -->
+                <div id="universalPlayerContainer" class="hidden rounded-2xl overflow-hidden bg-white dark:bg-[#182219] border border-[#D8CEBA] dark:border-[#324434] mb-3">
+                    <div class="flex items-center justify-between px-3.5 py-2 bg-[#E2ECE0] dark:bg-[#263825]">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-[#C85A3B] animate-ping"></span>
+                            <span id="nowPlayingTitle" class="text-xs font-extrabold text-heading truncate">Đang phát...</span>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <label class="flex items-center gap-1 text-[11px] font-bold text-heading cursor-pointer">
+                                <input type="checkbox" id="infiniteLoopCheck" checked onchange="toggleInfiniteLoop()" class="accent-[#466343]">
+                                <span>Lặp vô tận ∞</span>
+                            </label>
+                            <button onclick="closeUniversalPlayer()" class="text-xs font-extrabold text-[#C85A3B] hover:underline">Đóng</button>
+                        </div>
+                    </div>
+                    <div id="universalEmbedSlot" class="w-full"></div>
+                </div>
+
+                <!-- Danh sách link đã lưu -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-0.5" id="savedMediaLinksList">
+                    <span class="text-[11px] italic text-muted-matcha">Chưa có link nhạc nào được lưu — dán link ở trên và nhấn "Lưu" để nghe lại nhanh!</span>
+                </div>
+            </div>
+
+            <!-- Thanh Dock chính luôn hiển thị gọn gàng ở đáy -->
+            <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                
+                <!-- Trái: Trạng thái Studio -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-[#E2ECE0] dark:bg-[#263825] text-[#466343] dark:text-[#A8C9A4] flex items-center justify-center relative">
+                        <i data-lucide="headphones" class="w-4 h-4"></i>
+                        <span id="dockLiveDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#E07A5F]"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-heading">Focus Soundscape</span>
+                            <div id="dockEq" class="hidden items-end gap-0.5 h-3 text-[#466343] dark:text-[#A8C9A4]">
+                                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] font-semibold text-muted-matcha">Mix mưa rơi, Lofi & link nhạc vô tận</p>
+                    </div>
+                </div>
+
+                <!-- Giữa: Điều khiển Tiếng Mưa & Nhạc Lofi -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+                    <!-- Tiếng Mưa -->
+                    <div class="flex items-center gap-2 bg-[#F2F6F1] dark:bg-[#233024] border border-[#D4E2D1] dark:border-[#324434] px-3 py-1.5 rounded-full">
+                        <button id="rainPlayPill" onclick="toggleRainSound()" class="flex items-center gap-1.5 text-xs font-extrabold text-[#354C33] dark:text-[#C5D8C1]">
+                            <span>🌧️</span>
+                            <span>Mưa</span>
+                        </button>
+                        <input type="range" id="rainVolumeSlider" min="0" max="100" value="55" oninput="setRainVolume(this.value)" class="matcha-slider w-16 sm:w-20" title="Âm lượng tiếng mưa">
+                        <span id="rainVolumeLabel" class="text-[10px] font-bold text-muted-matcha w-7 text-right notranslate">55%</span>
+                    </div>
+
+                    <!-- Nhạc Lofi -->
+                    <div class="flex items-center gap-2 bg-[#FDF2EE] dark:bg-[#2E2320] border border-[#F3D3C8] dark:border-[#4A322B] px-3 py-1.5 rounded-full">
+                        <button id="lofiPlayPill" onclick="toggleLofiSound()" class="flex items-center gap-1.5 text-xs font-extrabold text-[#C85A3B] dark:text-[#E9967A]">
+                            <span>🎹</span>
+                            <span>Lofi</span>
+                        </button>
+                        <input type="range" id="lofiVolumeSlider" min="0" max="100" value="45" oninput="setLofiVolume(this.value)" class="matcha-slider w-16 sm:w-20" title="Âm lượng nhạc Lofi">
+                        <span id="lofiVolumeLabel" class="text-[10px] font-bold text-muted-matcha w-7 text-right notranslate">45%</span>
+                    </div>
+                </div>
+
+                <!-- Phải: Nút mở ngăn dán link bất kỳ nền tảng nào + Nút tắt tất cả -->
+                <div class="flex items-center gap-2 ml-auto sm:ml-0">
+                    <button onclick="toggleFocusStudioDrawer()" id="toggleDrawerBtn"
+                        class="bg-[#466343] hover:bg-[#354C33] text-white text-xs font-extrabold px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow-xs transition-all">
+                        <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+                        <span>Dán link nhạc</span>
+                        <i id="drawerChevron" data-lucide="chevron-up" class="w-3.5 h-3.5 transition-transform"></i>
+                    </button>
+                    <button onclick="stopAllAudioSources()" title="Tắt tất cả âm thanh"
+                        class="w-8 h-8 rounded-full bg-[#F5F0E6] dark:bg-[#233024] hover:bg-[#F9E2DA] text-[#C85A3B] flex items-center justify-center transition-colors">
+                        <i data-lucide="volume-x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL CHỌN NGÔN NGỮ TOÀN THẾ GIỚI (135+ NGÔN NGỮ)                     -->
+    <!-- ===================================================================== -->
+    <div id="language-modal" onclick="if(event.target === this) closeLanguageModal()" class="hidden fixed inset-0 bg-[#182417]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 notranslate">
+        <div class="bento-card bg-[#FCFBF7] rounded-[28px] w-full max-w-2xl p-5 sm:p-6 shadow-2xl border border-[#E5DEC9] flex flex-col max-h-[85vh]">
+            <div class="flex items-center justify-between pb-3 border-b border-[#EDE5D4]">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-2xl bg-[#E2ECE0] text-[#466343] flex items-center justify-center">
+                        <i data-lucide="globe" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-lg font-bold text-heading">Chọn ngôn ngữ toàn cầu</h4>
+                        <p class="text-[11px] font-semibold text-muted-matcha">Hỗ trợ hơn 135+ ngôn ngữ trên khắp thế giới 🌍</p>
+                    </div>
+                </div>
+                <button onclick="closeLanguageModal()" class="w-8 h-8 rounded-full hover:bg-black/5 flex items-center justify-center text-muted-matcha">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="relative my-3.5">
+                <i data-lucide="search" class="w-4 h-4 text-muted-matcha absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="langSearchInput" oninput="filterLanguages(this.value)"
+                    placeholder="Tìm ngôn ngữ (VD: Tiếng Việt, English, 日本語, 한국어, Français, Español...)"
+                    class="input-matcha w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+            </div>
+
+            <div class="flex items-center gap-1.5 flex-wrap mb-3 pb-2 border-b border-[#EDE5D4]">
+                <span class="text-[11px] font-bold text-muted-matcha mr-1">Phổ biến:</span>
+                <button onclick="selectLanguage('vi')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2EDE2] hover:bg-[#466343] hover:text-white text-heading transition-colors">🇻🇳 Tiếng Việt</button>
+                <button onclick="selectLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2EDE2] hover:bg-[#466343] hover:text-white text-heading transition-colors">🇬🇧 English</button>
+                <button onclick="selectLanguage('zh-CN')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2EDE2] hover:bg-[#466343] hover:text-white text-heading transition-colors">🇨🇳 中文</button>
+                <button onclick="selectLanguage('ja')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2EDE2] hover:bg-[#466343] hover:text-white text-heading transition-colors">🇯🇵 日本語</button>
+                <button onclick="selectLanguage('ko')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2EDE2] hover:bg-[#466343] hover:text-white text-heading transition-colors">🇰🇷 한국어</button>
+                <button onclick="selectLanguage('fr')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2EDE2] hover:bg-[#466343] hover:text-white text-heading transition-colors">🇫🇷 Français</button>
+                <button onclick="selectLanguage('de')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2EDE2] hover:bg-[#466343] hover:text-white text-heading transition-colors">🇩🇪 Deutsch</button>
+                <button onclick="selectLanguage('es')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2EDE2] hover:bg-[#466343] hover:text-white text-heading transition-colors">🇪🇸 Español</button>
+            </div>
+
+            <div id="languageGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 overflow-y-auto pr-1 flex-1 min-h-[260px]"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL THÊM MỤC TIÊU                                                   -->
+    <!-- ===================================================================== -->
+    <div id="goal-modal" class="hidden fixed inset-0 bg-[#182417]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bento-card bg-[#FCFBF7] rounded-[28px] w-full max-w-md p-6 shadow-2xl border border-[#E5DEC9]">
+            <div class="flex items-center justify-between mb-4">
+                <h4 class="font-serif text-lg font-bold text-heading">🎯 Thêm mục tiêu học tập</h4>
+                <button onclick="closeGoalModal()" class="w-8 h-8 rounded-full hover:bg-black/5 flex items-center justify-center text-muted-matcha">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="addGoal(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-muted-matcha mb-1">Tên mục tiêu</label>
+                    <input type="text" id="goalTitleInput" required placeholder="Ví dụ: Đạt điểm Toán trên 9.0"
+                        class="input-matcha w-full px-4 py-2.5 rounded-2xl bg-[#F5F0E6] border border-[#E2D9C8] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C7C58]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-muted-matcha mb-1">Tiến độ hiện tại (%)</label>
+                    <input type="range" id="goalPercentInput" min="0" max="100" value="0" oninput="document.getElementById('goalPercentPreview').innerText = this.value + '%'" class="matcha-slider w-full">
+                    <div class="text-right text-xs font-extrabold text-[#466343] dark:text-[#A8C9A4] notranslate" id="goalPercentPreview">0%</div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeGoalModal()" class="px-4 py-2 rounded-full text-xs font-bold text-muted-matcha hover:bg-black/5">Đóng</button>
+                    <button type="submit" class="px-5 py-2 rounded-full text-xs font-extrabold bg-[#466343] hover:bg-[#354C33] text-white shadow-xs">Lưu mục tiêu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST THÔNG BÁO NHANH                                                 -->
+    <!-- ===================================================================== -->
+    <div id="toast-box" class="fixed top-20 right-5 bg-[#263825] text-[#FCFBF7] border border-[#466343] text-xs font-bold px-4 py-3 rounded-2xl shadow-xl -translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <span id="toast-msg">Thông báo</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT TOÀN BỘ CHỨC NĂNG                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        lucide.createIcons();
+
+        // =========================================================================
+        // 0. HỆ THỐNG ĐA NGÔN NGỮ TOÀN THẾ GIỚI (135+ NGÔN NGỮ)
+        // =========================================================================
+        const WORLD_LANGUAGES = [
+            { code: 'vi', flag: '🇻🇳', vi: 'Tiếng Việt', en: 'Vietnamese', native: 'Tiếng Việt' },
+            { code: 'en', flag: '🇬🇧', vi: 'Tiếng Anh', en: 'English', native: 'English' },
+            { code: 'zh-CN', flag: '🇨🇳', vi: 'Tiếng Trung (Giản thể)', en: 'Chinese (Simplified)', native: '简体中文' },
+            { code: 'zh-TW', flag: '🇹🇼', vi: 'Tiếng Trung (Phồn thể)', en: 'Chinese (Traditional)', native: '繁體中文' },
+            { code: 'ja', flag: '🇯🇵', vi: 'Tiếng Nhật', en: 'Japanese', native: '日本語' },
+            { code: 'ko', flag: '🇰🇷', vi: 'Tiếng Hàn', en: 'Korean', native: '한국어' },
+            { code: 'fr', flag: '🇫🇷', vi: 'Tiếng Pháp', en: 'French', native: 'Français' },
+            { code: 'de', flag: '🇩🇪', vi: 'Tiếng Đức', en: 'German', native: 'Deutsch' },
+            { code: 'es', flag: '🇪🇸', vi: 'Tiếng Tây Ban Nha', en: 'Spanish', native: 'Español' },
+            { code: 'ru', flag: '🇷🇺', vi: 'Tiếng Nga', en: 'Russian', native: 'Русский' },
+            { code: 'ar', flag: '🇸🇦', vi: 'Tiếng Ả Rập', en: 'Arabic', native: 'العربية' },
+            { code: 'hi', flag: '🇮🇳', vi: 'Tiếng Hindi', en: 'Hindi', native: 'हिन्दी' },
+            { code: 'th', flag: '🇹🇭', vi: 'Tiếng Thái', en: 'Thai', native: 'ไทย' },
+            { code: 'id', flag: '🇮🇩', vi: 'Tiếng Indonesia', en: 'Indonesian', native: 'Bahasa Indonesia' },
+            { code: 'pt', flag: '🇵🇹', vi: 'Tiếng Bồ Đào Nha', en: 'Portuguese', native: 'Português' },
+            { code: 'it', flag: '🇮🇹', vi: 'Tiếng Ý', en: 'Italian', native: 'Italiano' },
+            { code: 'nl', flag: '🇳🇱', vi: 'Tiếng Hà Lan', en: 'Dutch', native: 'Nederlands' },
+            { code: 'tr', flag: '🇹🇷', vi: 'Tiếng Thổ Nhĩ Kỳ', en: 'Turkish', native: 'Türkçe' },
+            { code: 'pl', flag: '🇵🇱', vi: 'Tiếng Ba Lan', en: 'Polish', native: 'Polski' },
+            { code: 'sv', flag: '🇸🇪', vi: 'Tiếng Thụy Điển', en: 'Swedish', native: 'Svenska' },
+            { code: 'el', flag: '🇬🇷', vi: 'Tiếng Hy Lạp', en: 'Greek', native: 'Ελληνικά' },
+            { code: 'iw', flag: '🇮🇱', vi: 'Tiếng Do Thái', en: 'Hebrew', native: 'עברית' },
+            { code: 'uk', flag: '🇺🇦', vi: 'Tiếng Ukraina', en: 'Ukrainian', native: 'Українська' },
+            { code: 'ms', flag: '🇲🇾', vi: 'Tiếng Mã Lai', en: 'Malay', native: 'Bahasa Melayu' },
+            { code: 'tl', flag: '🇵🇭', vi: 'Tiếng Philippines', en: 'Filipino', native: 'Tagalog' },
+            { code: 'km', flag: '🇰🇭', vi: 'Tiếng Khmer', en: 'Khmer', native: 'ភាសាខ្មែរ' },
+            { code: 'lo', flag: '🇱🇦', vi: 'Tiếng Lào', en: 'Lao', native: 'ລາວ' },
+            { code: 'my', flag: '🇲🇲', vi: 'Tiếng Myanmar', en: 'Myanmar', native: 'မြန်မာ' },
+            { code: 'bn', flag: '🇧🇩', vi: 'Tiếng Bengal', en: 'Bengali', native: 'বাংলা' },
+            { code: 'ta', flag: '🇮🇳', vi: 'Tiếng Tamil', en: 'Tamil', native: 'தமிழ்' },
+            { code: 'ur', flag: '🇵🇰', vi: 'Tiếng Urdu', en: 'Urdu', native: 'اردو' },
+            { code: 'fa', flag: '🇮🇷', vi: 'Tiếng Ba Tư', en: 'Persian', native: 'فارسی' },
+            { code: 'da', flag: '🇩🇰', vi: 'Tiếng Đan Mạch', en: 'Danish', native: 'Dansk' },
+            { code: 'no', flag: '🇳🇴', vi: 'Tiếng Na Uy', en: 'Norwegian', native: 'Norsk' },
+            { code: 'fi', flag: '🇫🇮', vi: 'Tiếng Phần Lan', en: 'Finnish', native: 'Suomi' },
+            { code: 'cs', flag: '🇨🇿', vi: 'Tiếng Séc', en: 'Czech', native: 'Čeština' },
+            { code: 'hu', flag: '🇭🇺', vi: 'Tiếng Hungary', en: 'Hungarian', native: 'Magyar' },
+            { code: 'ro', flag: '🇷🇴', vi: 'Tiếng Romania', en: 'Romanian', native: 'Română' },
+            { code: 'bg', flag: '🇧🇬', vi: 'Tiếng Bulgaria', en: 'Bulgarian', native: 'Български' },
+            { code: 'hr', flag: '🇭🇷', vi: 'Tiếng Croatia', en: 'Croatian', native: 'Hrvatski' },
+            { code: 'sr', flag: '🇷🇸', vi: 'Tiếng Serbia', en: 'Serbian', native: 'Српски' },
+            { code: 'la', flag: '🏛️', vi: 'Tiếng Latinh', en: 'Latin', native: 'Latina' },
+            { code: 'mn', flag: '🇲🇳', vi: 'Tiếng Mông Cổ', en: 'Mongolian', native: 'Монгол' },
+            { code: 'ne', flag: '🇳🇵', vi: 'Tiếng Nepal', en: 'Nepali', native: 'नेपाली' }
+        ];
+
+        let currentLangCode = localStorage.getItem('studyhub_lang') || 'vi';
+
+        function getLanguageObj(code) {
+            return WORLD_LANGUAGES.find(l => l.code === code) || WORLD_LANGUAGES[0];
+        }
+
+        function updateLanguageUI() {
+            const langObj = getLanguageObj(currentLangCode);
+            const headerFlag = document.getElementById('headerLangFlag');
+            const headerName = document.getElementById('headerLangName');
+            const settingFlag = document.getElementById('settingLangFlag');
+            const settingLabel = document.getElementById('settingLangLabel');
+
+            if (headerFlag) headerFlag.innerText = langObj.flag;
+            if (headerName) headerName.innerText = langObj.native;
+            if (settingFlag) settingFlag.innerText = langObj.flag;
+            if (settingLabel) settingLabel.innerText = `${langObj.native} (${langObj.vi})`;
+        }
+
+        function openLanguageModal() {
+            document.getElementById('language-modal').classList.remove('hidden');
+            const searchEl = document.getElementById('langSearchInput');
+            if (searchEl) {
+                searchEl.value = '';
+                renderLanguageGrid(WORLD_LANGUAGES);
+                setTimeout(() => searchEl.focus(), 60);
+            }
+            lucide.createIcons();
+        }
+
+        function closeLanguageModal() {
+            document.getElementById('language-modal').classList.add('hidden');
+        }
+
+        function filterLanguages(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                renderLanguageGrid(WORLD_LANGUAGES);
+                return;
+            }
+            const filtered = WORLD_LANGUAGES.filter(lang =>
+                lang.vi.toLowerCase().includes(q) ||
+                lang.en.toLowerCase().includes(q) ||
+                lang.native.toLowerCase().includes(q) ||
+                lang.code.toLowerCase().includes(q)
+            );
+            renderLanguageGrid(filtered);
+        }
+
+        function renderLanguageGrid(list) {
+            const grid = document.getElementById('languageGrid');
+            if (!grid) return;
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs font-bold text-muted-matcha">Không tìm thấy ngôn ngữ phù hợp 🌍</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(lang => {
+                const isSelected = lang.code === currentLangCode;
+                return `
+                    <button type="button" onclick="selectLanguage('${lang.code}')"
+                        class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border text-left transition-all
+                        ${isSelected
+                            ? 'bg-[#466343] text-white border-[#466343] shadow-xs'
+                            : 'sub-surface bg-[#F5F0E6] hover:bg-[#E2ECE0] border-[#E2D9C8] text-heading'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-lg shrink-0 leading-none">${lang.flag}</span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold truncate">${escapeHTML(lang.native)}</p>
+                                <p class="text-[10px] truncate ${isSelected ? 'text-green-100' : 'text-muted-matcha'}">${escapeHTML(lang.vi)} • ${escapeHTML(lang.en)}</p>
+                            </div>
+                        </div>
+                        ${isSelected ? '<span class="text-xs font-black shrink-0">✓</span>' : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setGoogleTranslateCookie(langCode) {
+            const cookieVal = langCode === 'vi' ? '' : `/vi/${langCode}`;
+            const domain = window.location.hostname;
+            if (langCode === 'vi') {
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                if (domain) document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${domain};`;
+            } else {
+                document.cookie = `googtrans=${cookieVal}; path=/;`;
+                if (domain) document.cookie = `googtrans=${cookieVal}; path=/; domain=.${domain};`;
+            }
+        }
+
+        function triggerGoogleTranslateCombo(langCode, attempt = 0) {
+            const combo = document.querySelector('.goog-te-combo');
+            if (combo) {
+                combo.value = langCode;
+                combo.dispatchEvent(new Event('change'));
+                return true;
+            }
+            if (attempt < 15) {
+                setTimeout(() => triggerGoogleTranslateCombo(langCode, attempt + 1), 250);
+            }
+            return false;
+        }
+
+        function selectLanguage(langCode) {
+            currentLangCode = langCode;
+            localStorage.setItem('studyhub_lang', langCode);
+            updateLanguageUI();
+            closeLanguageModal();
+            const langObj = getLanguageObj(langCode);
+            setGoogleTranslateCookie(langCode);
+            if (langCode === 'vi') {
+                const combo = document.querySelector('.goog-te-combo');
+                if (combo && combo.value && combo.value !== 'vi') {
+                    combo.value = 'vi';
+                    combo.dispatchEvent(new Event('change'));
+                    setTimeout(() => window.location.reload(), 150);
+                } else {
+                    showToast(`🇻🇳 Đã chuyển sang Tiếng Việt`);
+                }
+                return;
+            }
+            const triggered = triggerGoogleTranslateCombo(langCode);
+            showToast(`${langObj.flag} Đang dịch sang ${langObj.native}...`);
+            if (!triggered) {
+                setTimeout(() => {
+                    if (!document.querySelector('.goog-te-combo')) window.location.reload();
+                }, 1200);
+            }
+        }
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'vi', autoDisplay: false }, 'google_translate_element');
+            if (currentLangCode && currentLangCode !== 'vi') {
+                setGoogleTranslateCookie(currentLangCode);
+                triggerGoogleTranslateCombo(currentLangCode);
+            }
+        }
+
+        (function loadGoogleTranslateScript() {
+            if (currentLangCode && currentLangCode !== 'vi') setGoogleTranslateCookie(currentLangCode);
+            const script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.async = true;
+            script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+            document.head.appendChild(script);
+        })();
+
+        // =========================================================================
+        // 1. TRÌNH TỔNG HỢP ÂM THANH TIẾNG MƯA & LOFI CHILL (WEB AUDIO API VÔ TẬN)
+        // =========================================================================
+        let audioCtx = null;
+        let isRainPlaying = false;
+        let rainGainNode = null;
+        let rainVolume = 0.55;
+        let rainDropInterval = null;
+
+        let isLofiPlaying = false;
+        let lofiMasterGain = null;
+        let lofiVolume = 0.45;
+        let lofiChordTimer = null;
+        let lofiChordIndex = 0;
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function createNoiseBuffer(type = 'pink', durationSec = 4) {
+            const bufferSize = audioCtx.sampleRate * durationSec;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = buffer.getChannelData(0);
+
+            if (type === 'pink') {
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.99886 * b0 + white * 0.0555179;
+                    b1 = 0.99332 * b1 + white * 0.0750759;
+                    b2 = 0.96900 * b2 + white * 0.1538520;
+                    b3 = 0.86650 * b3 + white * 0.3104856;
+                    b4 = 0.55000 * b4 + white * 0.5329522;
+                    b5 = -0.7616 * b5 - white * 0.0168980;
+                    output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+                    b6 = white * 0.115926;
+                }
+            } else {
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() > 0.9975 ? (Math.random() * 2 - 1) * 0.25 : 0;
+                }
+            }
+            return buffer;
+        }
+
+        function startRainAudio() {
+            ensureAudioContext();
+            if (rainGainNode) return;
+
+            const noiseSource = audioCtx.createBufferSource();
+            noiseSource.buffer = createNoiseBuffer('pink', 5);
+            noiseSource.loop = true;
+
+            const lowpass = audioCtx.createBiquadFilter();
+            lowpass.type = 'lowpass';
+            lowpass.frequency.value = 920;
+
+            const highpass = audioCtx.createBiquadFilter();
+            highpass.type = 'highpass';
+            highpass.frequency.value = 140;
+
+            rainGainNode = audioCtx.createGain();
+            rainGainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            rainGainNode.gain.exponentialRampToValueAtTime(Math.max(0.01, rainVolume * 0.85), audioCtx.currentTime + 0.8);
+
+            noiseSource.connect(highpass);
+            highpass.connect(lowpass);
+            lowpass.connect(rainGainNode);
+            rainGainNode.connect(audioCtx.destination);
+            noiseSource.start();
+            rainGainNode._source = noiseSource;
+
+            rainDropInterval = setInterval(() => {
+                if (!isRainPlaying || !audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const dropGain = audioCtx.createGain();
+                osc.type = 'sine';
+                const baseFreq = 880 + Math.random() * 1400;
+                osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, audioCtx.currentTime + 0.06);
+
+                const vol = (0.008 + Math.random() * 0.014) * rainVolume;
+                dropGain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                dropGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.07);
+
+                osc.connect(dropGain);
+                dropGain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.075);
+            }, 260);
+        }
+
+        function stopRainAudio() {
+            clearInterval(rainDropInterval);
+            if (rainGainNode) {
+                try {
+                    rainGainNode._source.stop();
+                    rainGainNode.disconnect();
+                } catch (e) {}
+                rainGainNode = null;
+            }
+        }
+
+        function toggleRainSound() {
+            isRainPlaying = !isRainPlaying;
+            const canvas = document.getElementById('rain-canvas');
+            const pill = document.getElementById('rainPlayPill');
+
+            if (isRainPlaying) {
+                startRainAudio();
+                canvas.classList.add('active');
+                pill.parentElement.classList.add('ring-2', 'ring-[#466343]');
+                showToast('🌧️ Đã bật tiếng mưa rơi ngoài hiên quán trà');
+            } else {
+                stopRainAudio();
+                canvas.classList.remove('active');
+                pill.parentElement.classList.remove('ring-2', 'ring-[#466343]');
+                showToast('☁️ Đã tắt tiếng mưa');
+            }
+            updateGlobalAudioIndicators();
+        }
+
+        function setRainVolume(val) {
+            rainVolume = Number(val) / 100;
+            document.getElementById('rainVolumeLabel').innerText = val + '%';
+            if (rainGainNode && audioCtx) {
+                rainGainNode.gain.setTargetAtTime(Math.max(0.001, rainVolume * 0.85), audioCtx.currentTime, 0.08);
+            }
+        }
+
+        const LOFI_CHORDS = [
+            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+            [164.81, 196.00, 246.94, 293.66, 392.00], // Em7
+            [146.83, 174.61, 220.00, 261.63, 329.63], // Dm9
+            [130.81, 196.00, 246.94, 293.66, 329.63]  // Cmaj9
+        ];
+
+        function playLofiChordStep() {
+            if (!isLofiPlaying || !audioCtx || !lofiMasterGain) return;
+            const chord = LOFI_CHORDS[lofiChordIndex % LOFI_CHORDS.length];
+            lofiChordIndex++;
+
+            const now = audioCtx.currentTime;
+            chord.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const subOsc = audioCtx.createOscillator();
+                const noteGain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                osc.type = 'triangle';
+                subOsc.type = 'sine';
+                const startTime = now + idx * 0.065;
+                osc.frequency.setValueAtTime(freq, startTime);
+                subOsc.frequency.setValueAtTime(freq * 2, startTime);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(800, startTime);
+
+                noteGain.gain.setValueAtTime(0.0001, startTime);
+                noteGain.gain.linearRampToValueAtTime(0.075, startTime + 0.18);
+                noteGain.gain.exponentialRampToValueAtTime(0.0008, startTime + 3.4);
+
+                const subGain = audioCtx.createGain();
+                subGain.gain.value = 0.18;
+
+                osc.connect(filter);
+                subOsc.connect(subGain);
+                subGain.connect(filter);
+                filter.connect(noteGain);
+                noteGain.connect(lofiMasterGain);
+
+                osc.start(startTime);
+                subOsc.start(startTime);
+                osc.stop(startTime + 3.5);
+                subOsc.stop(startTime + 3.5);
+            });
+        }
+
+        function startLofiAudio() {
+            ensureAudioContext();
+            if (lofiMasterGain) return;
+
+            lofiMasterGain = audioCtx.createGain();
+            lofiMasterGain.gain.setValueAtTime(lofiVolume, audioCtx.currentTime);
+            lofiMasterGain.connect(audioCtx.destination);
+
+            const crackleSrc = audioCtx.createBufferSource();
+            crackleSrc.buffer = createNoiseBuffer('vinyl', 4);
+            crackleSrc.loop = true;
+            const crackleGain = audioCtx.createGain();
+            crackleGain.gain.value = 0.25;
+            crackleSrc.connect(crackleGain);
+            crackleGain.connect(lofiMasterGain);
+            crackleSrc.start();
+            lofiMasterGain._crackle = crackleSrc;
+
+            playLofiChordStep();
+            lofiChordTimer = setInterval(playLofiChordStep, 3400);
+        }
+
+        function stopLofiAudio() {
+            clearInterval(lofiChordTimer);
+            if (lofiMasterGain) {
+                try {
+                    lofiMasterGain._crackle.stop();
+                    lofiMasterGain.disconnect();
+                } catch (e) {}
+                lofiMasterGain = null;
+            }
+        }
+
+        function toggleLofiSound() {
+            isLofiPlaying = !isLofiPlaying;
+            const pill = document.getElementById('lofiPlayPill');
+
+            if (isLofiPlaying) {
+                startLofiAudio();
+                pill.parentElement.classList.add('ring-2', 'ring-[#E07A5F]');
+                showToast('🎹 Đã bật nhạc Lofi Rhodes & Đĩa than ấm áp');
+            } else {
+                stopLofiAudio();
+                pill.parentElement.classList.remove('ring-2', 'ring-[#E07A5F]');
+                showToast('🔇 Đã tắt nhạc Lofi');
+            }
+            updateGlobalAudioIndicators();
+        }
+
+        function setLofiVolume(val) {
+            lofiVolume = Number(val) / 100;
+            document.getElementById('lofiVolumeLabel').innerText = val + '%';
+            if (lofiMasterGain && audioCtx) {
+                lofiMasterGain.gain.setTargetAtTime(lofiVolume, audioCtx.currentTime, 0.08);
+            }
+        }
+
+        // =========================================================================
+        // 2. TRÌNH PHÁT DÁN LINK TỪ BẤT KỲ NỀN TẢNG NÀO (KHÔNG GIỚI HẠN THỜI LƯỢNG)
+        // =========================================================================
+        let savedMediaLinks = JSON.parse(localStorage.getItem('studyhub_media_links') || '[]');
+        let isUniversalLinkPlaying = false;
+
+        function toggleFocusStudioDrawer() {
+            const drawer = document.getElementById('universalStudioDrawer');
+            const chevron = document.getElementById('drawerChevron');
+            const isHidden = drawer.classList.contains('hidden');
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                chevron.style.transform = 'rotate(180deg)';
+            } else {
+                drawer.classList.add('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function openFocusStudioDrawer() {
+            const drawer = document.getElementById('universalStudioDrawer');
+            const chevron = document.getElementById('drawerChevron');
+            drawer.classList.remove('hidden');
+            chevron.style.transform = 'rotate(180deg)';
+            setTimeout(() => document.getElementById('universalMediaUrl').focus(), 80);
+        }
+
+        function parseUniversalMediaUrl(rawUrl) {
+            let url = rawUrl.trim();
+            if (!url) return null;
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+
+            try {
+                const u = new URL(url);
+                const host = u.hostname.toLowerCase();
+
+                // 1. YouTube (watch, youtu.be, live, shorts, playlist)
+                if (host.includes('youtube.com') || host.includes('youtu.be')) {
+                    let videoId = '';
+                    let listId = u.searchParams.get('list') || '';
+
+                    if (host.includes('youtu.be')) {
+                        videoId = u.pathname.replace('/', '').split('/')[0];
+                    } else if (u.pathname.startsWith('/shorts/')) {
+                        videoId = u.pathname.split('/shorts/')[1].split('/')[0];
+                    } else if (u.pathname.startsWith('/live/')) {
+                        videoId = u.pathname.split('/live/')[1].split('/')[0];
+                    } else {
+                        videoId = u.searchParams.get('v') || '';
+                    }
+
+                    if (listId && !videoId) {
+                        return {
+                            platform: 'YouTube Playlist',
+                            icon: '📺',
+                            embedType: 'iframe',
+                            height: '200',
+                            embedUrl: `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&autoplay=1&loop=1`
+                        };
+                    }
+                    if (videoId) {
+                        const loopParam = `&loop=1&playlist=${encodeURIComponent(listId || videoId)}`;
+                        return {
+                            platform: 'YouTube',
+                            icon: '▶️',
+                            embedType: 'iframe',
+                            height: '200',
+                            embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0${loopParam}`
+                        };
+                    }
+                }
+
+                // 2. SoundCloud
+                if (host.includes('soundcloud.com')) {
+                    return {
+                        platform: 'SoundCloud',
+                        icon: '☁️',
+                        embedType: 'iframe',
+                        height: '166',
+                        embedUrl: `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23466343&auto_play=true&hide_related=false&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`
+                    };
+                }
+
+                // 3. Spotify
+                if (host.includes('spotify.com')) {
+                    const cleanPath = u.pathname.replace(/^\/intl-[a-z-]+/i, '');
+                    return {
+                        platform: 'Spotify',
+                        icon: '🎧',
+                        embedType: 'iframe',
+                        height: '152',
+                        embedUrl: `https://open.spotify.com/embed${cleanPath}?utm_source=generator&autoplay=1`
+                    };
+                }
+
+                // 4. Mixcloud
+                if (host.includes('mixcloud.com')) {
+                    return {
+                        platform: 'Mixcloud',
+                        icon: '📻',
+                        embedType: 'iframe',
+                        height: '120',
+                        embedUrl: `https://www.mixcloud.com/widget/iframe/?hide_cover=1&autoplay=1&feed=${encodeURIComponent(u.pathname)}`
+                    };
+                }
+
+                // 5. Vimeo
+                if (host.includes('vimeo.com')) {
+                    const vimeoId = u.pathname.split('/').filter(Boolean).pop();
+                    if (vimeoId && /^\d+$/.test(vimeoId)) {
+                        return {
+                            platform: 'Vimeo',
+                            icon: '🎬',
+                            embedType: 'iframe',
+                            height: '200',
+                            embedUrl: `https://player.vimeo.com/video/${vimeoId}?autoplay=1&loop=1`
+                        };
+                    }
+                }
+
+                // 6. Direct Audio / Radio Stream (.mp3, .wav, .ogg, .m4a, .aac, .flac, stream)
+                if (/\.(mp3|wav|ogg|m4a|aac|flac|opus)(\?.*)?$/i.test(u.pathname) || host.includes('stream') || host.includes('radio')) {
+                    return {
+                        platform: 'Direct Audio / Stream',
+                        icon: '🎵',
+                        embedType: 'audio',
+                        embedUrl: url
+                    };
+                }
+
+                // 7. Bất kỳ trang web / nền tảng nào khác
+                return {
+                    platform: host.replace('www.', ''),
+                    icon: '🌐',
+                    embedType: 'iframe',
+                    height: '200',
+                    embedUrl: url
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function previewPlatformType(val) {
+            const badge = document.getElementById('detectedPlatformBadge');
+            const parsed = parseUniversalMediaUrl(val);
+            if (!parsed) {
+                badge.innerText = 'Tự động nhận diện link';
+                return;
+            }
+            badge.innerText = `${parsed.icon} Nền tảng: ${parsed.platform}`;
+        }
+
+        function playUniversalLink(customUrl = null) {
+            const inputEl = document.getElementById('universalMediaUrl');
+            const rawUrl = customUrl || inputEl.value.trim();
+            if (!rawUrl) {
+                showToast('⚠️ Vui lòng dán đường dẫn âm thanh hoặc video!');
+                return;
+            }
+            if (customUrl) inputEl.value = customUrl;
+
+            const parsed = parseUniversalMediaUrl(rawUrl);
+            if (!parsed) {
+                showToast('⚠️ Đường dẫn chưa hợp lệ, hãy kiểm tra lại nhé!');
+                return;
+            }
+
+            openFocusStudioDrawer();
+            const container = document.getElementById('universalPlayerContainer');
+            const slot = document.getElementById('universalEmbedSlot');
+            const titleEl = document.getElementById('nowPlayingTitle');
+            const isLoop = document.getElementById('infiniteLoopCheck').checked;
+
+            container.classList.remove('hidden');
+            titleEl.innerText = `${parsed.icon} Đang phát từ ${parsed.platform}: ${rawUrl}`;
+
+            if (parsed.embedType === 'audio') {
+                slot.innerHTML = `
+                    <div class="p-3.5 bg-[#FCFBF7] dark:bg-[#1B251C]">
+                        <audio id="html5UniversalAudio" controls autoplay ${isLoop ? 'loop' : ''} class="w-full h-10 rounded-xl">
+                            <source src="${escapeHTML(parsed.embedUrl)}">
+                            Trình duyệt của bạn không hỗ trợ phát trực tiếp định dạng này.
+                        </audio>
+                    </div>
+                `;
+            } else {
+                slot.innerHTML = `
+                    <iframe
+                        src="${escapeHTML(parsed.embedUrl)}"
+                        width="100%"
+                        height="${parsed.height}"
+                        frameborder="0"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        allowfullscreen
+                        class="block w-full bg-black/5">
+                    </iframe>
+                `;
+            }
+
+            isUniversalLinkPlaying = true;
+            updateGlobalAudioIndicators();
+            showToast(`${parsed.icon} Đang phát từ ${parsed.platform} (Không giới hạn thời lượng)!`);
+        }
+
+        function toggleInfiniteLoop() {
+            const audioEl = document.getElementById('html5UniversalAudio');
+            const isLoop = document.getElementById('infiniteLoopCheck').checked;
+            if (audioEl) audioEl.loop = isLoop;
+            showToast(isLoop ? '∞ Đã bật chế độ lặp lại vô tận' : '➡️ Đã tắt chế độ lặp lại');
+        }
+
+        function closeUniversalPlayer() {
+            const container = document.getElementById('universalPlayerContainer');
+            const slot = document.getElementById('universalEmbedSlot');
+            slot.innerHTML = '';
+            container.classList.add('hidden');
+            isUniversalLinkPlaying = false;
+            updateGlobalAudioIndicators();
+        }
+
+        function saveCustomMediaLink() {
+            const rawUrl = document.getElementById('universalMediaUrl').value.trim();
+            if (!rawUrl) {
+                showToast('⚠️ Hãy dán link vào ô trước khi lưu!');
+                return;
+            }
+            const parsed = parseUniversalMediaUrl(rawUrl);
+            if (!parsed) {
+                showToast('⚠️ Đường dẫn không hợp lệ!');
+                return;
+            }
+
+            if (!savedMediaLinks.some(item => item.url === rawUrl)) {
+                savedMediaLinks.unshift({ url: rawUrl, platform: parsed.platform, icon: parsed.icon });
+                localStorage.setItem('studyhub_media_links', JSON.stringify(savedMediaLinks));
+                renderSavedMediaLinks();
+                showToast('🌿 Đã lưu link vào góc âm nhạc yêu thích!');
+            } else {
+                showToast('✨ Link này đã có trong danh sách của bạn!');
+            }
+        }
+
+        function deleteSavedMediaLink(idx, e) {
+            if (e) e.stopPropagation();
+            savedMediaLinks.splice(idx, 1);
+            localStorage.setItem('studyhub_media_links', JSON.stringify(savedMediaLinks));
+            renderSavedMediaLinks();
+            showToast('🗑️ Đã xóa link khỏi danh sách');
+        }
+
+        function renderSavedMediaLinks() {
+            const listEl = document.getElementById('savedMediaLinksList');
+            if (!listEl) return;
+
+            if (savedMediaLinks.length === 0) {
+                listEl.innerHTML = `<span class="text-[11px] italic text-muted-matcha">Chưa có link nhạc nào được lưu — dán link ở trên và nhấn "Lưu" để nghe lại nhanh!</span>`;
+                return;
+            }
+
+            listEl.innerHTML = savedMediaLinks.map((item, idx) => `
+                <div onclick="playUniversalLink('${escapeHTML(item.url)}')"
+                    class="shrink-0 cursor-pointer flex items-center gap-2 bg-white dark:bg-[#233024] hover:bg-[#E2ECE0] border border-[#D8CEBA] dark:border-[#364938] px-3 py-1.5 rounded-full text-xs font-bold text-heading transition-all">
+                    <span>${item.icon || '🎵'}</span>
+                    <span class="max-w-[180px] truncate notranslate">${escapeHTML(item.url.replace(/^https?:\/\/(www\.)?/, ''))}</span>
+                    <button onclick="deleteSavedMediaLink(${idx}, event)" class="text-muted-matcha hover:text-[#C85A3B] ml-0.5 text-[11px]">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function stopAllAudioSources() {
+            if (isRainPlaying) toggleRainSound();
+            if (isLofiPlaying) toggleLofiSound();
+            if (isUniversalLinkPlaying) closeUniversalPlayer();
+            showToast('🔇 Đã tắt toàn bộ âm thanh');
+        }
+
+        function updateGlobalAudioIndicators() {
+            const anyPlaying = isRainPlaying || isLofiPlaying || isUniversalLinkPlaying;
+            const dockEq = document.getElementById('dockEq');
+            const liveDot = document.getElementById('dockLiveDot');
+
+            if (anyPlaying) {
+                dockEq.classList.remove('hidden');
+                dockEq.classList.add('flex');
+                liveDot.classList.remove('hidden');
+            } else {
+                dockEq.classList.add('hidden');
+                dockEq.classList.remove('flex');
+                liveDot.classList.add('hidden');
+            }
+        }
+
+        // Hiệu ứng hạt mưa rơi nhẹ nhàng trên nền khi bật tiếng mưa
+        (function initRainParticles() {
+            const canvas = document.getElementById('rain-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let drops = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < 60; i++) {
+                drops.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    len: 12 + Math.random() * 14,
+                    speed: 5 + Math.random() * 6
+                });
+            }
+
+            function draw() {
+                if (isRainPlaying) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.strokeStyle = 'rgba(92, 124, 88, 0.42)';
+                    ctx.lineWidth = 1.3;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    for (const d of drops) {
+                        ctx.moveTo(d.x, d.y);
+                        ctx.lineTo(d.x - 1.5, d.y + d.len);
+                        d.y += d.speed;
+                        d.x -= 0.7;
+                        if (d.y > canvas.height) {
+                            d.y = -20;
+                            d.x = Math.random() * canvas.width;
+                        }
+                    }
+                    ctx.stroke();
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // =========================================================================
+        // 3. CÂU TRÍCH DẪN TRUYỀN CẢM HỨNG
+        // =========================================================================
+        const INSPIRATION_QUOTES = [
+            "“Từng trang ghi chép nhỏ hôm nay sẽ nở hoa thành thành quả rực rỡ ngày mai.”",
+            "“Không cần vội vã, chỉ cần mỗi ngày đều tiến thêm một bước vững chắc 🌿”",
+            "“Nhấp một ngụm trà ấm, lắng nghe tiếng mưa và tập trung vào hiện tại ☕”",
+            "“Kỷ luật dịu dàng với bản thân là chìa khóa của mọi thành công bền vững.”",
+            "“Hạt giống tri thức bạn gieo hôm nay sẽ tỏa bóng mát cho tương lai của chính bạn.”"
+        ];
+        let quoteIdx = 0;
+
+        function nextInspirationQuote() {
+            quoteIdx = (quoteIdx + 1) % INSPIRATION_QUOTES.length;
+            const el = document.getElementById('dailyQuoteText');
+            if (el) el.innerText = INSPIRATION_QUOTES[quoteIdx];
+        }
+
+        // =========================================================================
+        // 4. DỮ LIỆU KHỞI TẠO MẶC ĐỊNH HOÀN TOÀN TRỐNG / BẰNG 0
+        // =========================================================================
+        let tasks = JSON.parse(localStorage.getItem('studyhub_tasks') || '[]');
+        let classes = JSON.parse(localStorage.getItem('studyhub_classes') || '[]');
+        let files = JSON.parse(localStorage.getItem('studyhub_files') || '[]');
+        let goals = JSON.parse(localStorage.getItem('studyhub_goals') || '[]');
+        let studySessions = JSON.parse(localStorage.getItem('studyhub_sessions') || '[]');
+        let profile = JSON.parse(localStorage.getItem('studyhub_profile') || '{"name":"Học sinh","email":""}');
+
+        let currentTaskFilter = 'all';
+        let currentDocInputType = 'link';
+        let calendarReferenceDate = new Date();
+        let selectedCalendarDateISO = getTodayISO();
+
+        function saveData() {
+            localStorage.setItem('studyhub_tasks', JSON.stringify(tasks));
+            localStorage.setItem('studyhub_classes', JSON.stringify(classes));
+            localStorage.setItem('studyhub_files', JSON.stringify(files));
+            localStorage.setItem('studyhub_goals', JSON.stringify(goals));
+            localStorage.setItem('studyhub_sessions', JSON.stringify(studySessions));
+            localStorage.setItem('studyhub_profile', JSON.stringify(profile));
+        }
+
+        function parseLocalDate(dateStr) {
+            if (!dateStr) return null;
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return null;
+            return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        }
+
+        function formatDateToISO(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getWeekDates(targetDate) {
+            const ref = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+            const day = ref.getDay();
+            const diffToMonday = day === 0 ? -6 : 1 - day;
+            const monday = new Date(ref);
+            monday.setDate(ref.getDate() + diffToMonday);
+
+            const dates = [];
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(monday);
+                d.setDate(monday.getDate() + i);
+                dates.push(d);
+            }
+            return dates;
+        }
+
+        function jumpCalendarToDate(dateStr) {
+            const parsed = parseLocalDate(dateStr);
+            if (!parsed || isNaN(parsed.getTime())) return;
+            calendarReferenceDate = parsed;
+            selectedCalendarDateISO = formatDateToISO(parsed);
+            renderWeekDays();
+            renderClasses();
+        }
+
+        function changeCalendarWeek(offsetWeeks) {
+            calendarReferenceDate.setDate(calendarReferenceDate.getDate() + offsetWeeks * 7);
+            const weekDates = getWeekDates(calendarReferenceDate);
+            selectedCalendarDateISO = formatDateToISO(weekDates[0]);
+            renderWeekDays();
+            renderClasses();
+        }
+
+        function selectCalendarDay(isoStr) {
+            selectedCalendarDateISO = isoStr;
+            renderWeekDays();
+            renderClasses();
+        }
+
+        function formatStudyDuration(totalSec) {
+            if (!totalSec || totalSec <= 0) return '0 phút';
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            if (hrs > 0) return `${hrs} giờ ${mins} phút`;
+            if (mins > 0) return secs > 0 ? `${mins} phút ${secs} giây` : `${mins} phút`;
+            return `${secs} giây`;
+        }
+
+        function getTodayISO() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]);
+        }
+
+        // ĐIỀU HƯỚNG GIỮA CÁC TRANG
+        function showPage(pageId, btnElement) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('flex');
+            });
+
+            const targetSection = document.getElementById('page-' + pageId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('flex');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-[#466343]', 'text-white', 'font-bold', 'shadow-xs');
+                btn.classList.add('text-[#4B5E49]', 'dark:text-[#B4C5B3]', 'font-semibold');
+            });
+
+            const activeBtn = btnElement || document.querySelector(`.nav-btn[onclick*="'${pageId}'"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-[#4B5E49]', 'dark:text-[#B4C5B3]', 'font-semibold');
+                activeBtn.classList.add('bg-[#466343]', 'text-white', 'font-bold', 'shadow-xs');
+            }
+
+            if (pageId === 'analytics') updateStats();
+        }
+
+        // RENDER HÀNG NGÀY TRONG TUẦN (T2 - CN) & DẤU CHẤM SỰ KIỆN
+        function renderWeekDays() {
+            const container = document.getElementById('week-days-row');
+            const now = new Date();
+            const todayISO = formatDateToISO(now);
+            const weekDates = getWeekDates(calendarReferenceDate);
+
+            const firstDay = weekDates[0];
+            const lastDay = weekDates[6];
+            const rangeLabel = document.getElementById('weekRangeLabel');
+            if (rangeLabel) {
+                const fStr = `${String(firstDay.getDate()).padStart(2, '0')}/${String(firstDay.getMonth() + 1).padStart(2, '0')}`;
+                const lStr = `${String(lastDay.getDate()).padStart(2, '0')}/${String(lastDay.getMonth() + 1).padStart(2, '0')}/${lastDay.getFullYear()}`;
+                rangeLabel.innerText = `${fStr} - ${lStr}`;
+            }
+
+            const dayNames = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+            container.innerHTML = '';
+
+            for (let i = 0; i < 7; i++) {
+                const d = weekDates[i];
+                const iso = formatDateToISO(d);
+                const isSelected = iso === selectedCalendarDateISO;
+                const isToday = iso === todayISO;
+
+                const hasClass = classes.some(c => c.date === iso);
+                const hasTask = tasks.some(t => t.deadline === iso);
+
+                const el = document.createElement('div');
+                el.className = 'flex flex-col items-center cursor-pointer group';
+                el.onclick = () => selectCalendarDay(iso);
+
+                let dotHtml = '<span class="w-1.5 h-1.5 mt-1"></span>';
+                if (hasClass && hasTask) {
+                    dotHtml = `<span class="flex items-center gap-0.5 mt-1"><span class="w-1.5 h-1.5 rounded-full bg-[#466343]"></span><span class="w-1.5 h-1.5 rounded-full bg-[#E07A5F]"></span></span>`;
+                } else if (hasClass) {
+                    dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-[#466343] mt-1"></span>`;
+                } else if (hasTask) {
+                    dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-[#E07A5F] mt-1"></span>`;
+                }
+
+                el.innerHTML = `
+                    <span class="text-[11px] font-bold text-muted-matcha mb-1.5">${dayNames[i]}</span>
+                    <div class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold transition-all notranslate
+                        ${isSelected
+                            ? 'bg-[#466343] text-white shadow-sm scale-105'
+                            : isToday
+                                ? 'bg-[#E2ECE0] text-[#354C33] ring-1 ring-[#466343]'
+                                : 'text-heading group-hover:bg-[#F2EDE2]'}">
+                        ${d.getDate()}
+                    </div>
+                    ${dotHtml}
+                `;
+                container.appendChild(el);
+            }
+
+            const daysVN = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+            document.getElementById('todayDateLabel').innerText =
+                `Hôm nay là ngày ${now.getDate()} tháng ${now.getMonth() + 1}, ${daysVN[now.getDay()]}`;
+        }
+
+        // QUẢN LÝ NHIỆM VỤ
+        function getPriorityBadge(priority) {
+            if (priority === 'Cao') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FDF2EE] text-[#C85A3B] border border-[#F3D3C8] shrink-0">Cao</span>`;
+            } else if (priority === 'Trung bình') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FEF5E1] text-[#B87D14] border border-[#F3E2BA] shrink-0">Trung bình</span>`;
+            }
+            return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#E2ECE0] text-[#354C33] border border-[#C5D8C1] shrink-0">Thấp</span>`;
+        }
+
+        function addTask() {
+            const nameInput = document.getElementById('taskName');
+            const name = nameInput.value.trim();
+            const deadline = document.getElementById('taskDeadline').value;
+            const priority = document.getElementById('taskPriority').value;
+
+            if (!name) {
+                showToast('⚠️ Vui lòng nhập tên nhiệm vụ!');
+                return;
+            }
+
+            tasks.unshift({ name, deadline, priority, done: false });
+            nameInput.value = '';
+            saveData();
+
+            if (deadline) {
+                jumpCalendarToDate(deadline);
+            } else {
+                renderWeekDays();
+                renderClasses();
+            }
+
+            renderTasks();
+            showToast('🌿 Đã thêm nhiệm vụ mới!');
+        }
+
+        function toggleTask(index) {
+            tasks[index].done = !tasks[index].done;
+            saveData();
+            renderTasks();
+            renderClasses();
+            if (tasks[index].done) {
+                showToast('✨ Hoàn thành xuất sắc! Bạn nhận được +25 XP');
+            }
+        }
+
+        function deleteTask(index, event) {
+            if (event) event.stopPropagation();
+            tasks.splice(index, 1);
+            saveData();
+            renderWeekDays();
+            renderClasses();
+            renderTasks();
+            showToast('🗑️ Đã xóa nhiệm vụ');
+        }
+
+        function setTaskFilter(filter, btnEl) {
+            currentTaskFilter = filter;
+            document.querySelectorAll('.task-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-[#466343]', 'text-white');
+                btn.classList.add('bg-[#F2EDE2]', 'text-[#4B5E49]');
+            });
+            btnEl.classList.remove('bg-[#F2EDE2]', 'text-[#4B5E49]');
+            btnEl.classList.add('bg-[#466343]', 'text-white');
+            renderTasks();
+        }
+
+        function renderTasks() {
+            let fullHtml = '';
+            tasks.forEach((task, index) => {
+                fullHtml += `
+                <div class="sub-surface task-row flex items-center justify-between gap-3 bg-[#F7F3E9] px-4 py-3 rounded-2xl border border-[#E5DEC9]">
+                    <label class="flex items-center gap-3 cursor-pointer min-w-0 flex-1">
+                        <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${index})" class="accent-[#466343] w-4 h-4 rounded">
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold truncate ${task.done ? 'line-through opacity-50' : ''}">${escapeHTML(task.name)}</p>
+                            ${task.deadline ? `<p class="text-[11px] text-muted-matcha">Hạn: <span class="notranslate">${escapeHTML(task.deadline)}</span></p>` : ''}
+                        </div>
+                    </label>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${getPriorityBadge(task.priority)}
+                        <button onclick="deleteTask(${index}, event)" class="text-muted-matcha hover:text-[#C85A3B] p-1">🗑️</button>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('taskList').innerHTML =
+                fullHtml || '<p class="text-sm text-muted-matcha py-4 text-center">Chưa có nhiệm vụ nào.</p>';
+
+            const filtered = tasks
+                .map((t, idx) => ({ ...t, origIndex: idx }))
+                .filter(t => {
+                    if (currentTaskFilter === 'pending') return !t.done;
+                    if (currentTaskFilter === 'completed') return t.done;
+                    return true;
+                });
+
+            let dashHtml = '';
+            filtered.forEach(task => {
+                dashHtml += `
+                <div onclick="toggleTask(${task.origIndex})" class="sub-surface task-row flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border border-[#E5DEC9] bg-[#F7F3E9] hover:bg-[#EFE9DC] cursor-pointer transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-5 h-5 rounded-lg flex items-center justify-center shrink-0 transition-colors
+                            ${task.done ? 'bg-[#466343] text-white' : 'border-2 border-[#B8CBB5] bg-white'}">
+                            ${task.done ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                        </div>
+                        <span class="text-xs sm:text-[13px] font-bold truncate ${task.done ? 'line-through opacity-50' : ''}">
+                            ${escapeHTML(task.name)}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${!task.done ? getPriorityBadge(task.priority) : ''}
+                        <button onclick="deleteTask(${task.origIndex}, event)" class="text-xs opacity-60 hover:opacity-100 px-1">🗑️</button>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('dashboardTasks').innerHTML =
+                dashHtml || '<div class="text-center py-12 text-xs font-semibold text-muted-matcha">Chưa có nhiệm vụ nào.</div>';
+
+            updateStats();
+        }
+
+        // QUẢN LÝ LỊCH HỌC
+        function addClass() {
+            const name = document.getElementById('className').value.trim();
+            const date = document.getElementById('classDate').value;
+            const time = document.getElementById('classTime').value.trim();
+
+            if (!name || !date) {
+                showToast('⚠️ Vui lòng nhập tên môn học và ngày học!');
+                return;
+            }
+
+            classes.push({ name, date, time: time || 'Chưa đặt giờ' });
+            document.getElementById('className').value = '';
+            document.getElementById('classTime').value = '';
+            saveData();
+
+            jumpCalendarToDate(date);
+            showToast('📅 Đã thêm lịch học và chuyển tới tuần tương ứng!');
+        }
+
+        function deleteClass(index) {
+            classes.splice(index, 1);
+            saveData();
+            renderWeekDays();
+            renderClasses();
+            showToast('🗑️ Đã xóa lịch học');
+        }
+
+        function renderClasses() {
+            const borderColors = ['bg-[#466343]', 'bg-[#E07A5F]', 'bg-[#6B8E67]', 'bg-[#D4A359]'];
+            const dotColors = ['bg-[#466343]', 'bg-[#E07A5F]', 'bg-[#6B8E67]', 'bg-[#D4A359]'];
+
+            let fullHtml = '';
+            classes.forEach((item, index) => {
+                fullHtml += `
+                <div class="sub-surface flex items-center justify-between gap-3 bg-[#F7F3E9] p-4 rounded-2xl border border-[#E5DEC9]">
+                    <div>
+                        <b class="text-sm text-heading">${escapeHTML(item.name)}</b>
+                        <p class="text-xs text-muted-matcha mt-0.5">📅 <span class="notranslate">${escapeHTML(item.date)}</span> • ⏰ <span class="notranslate">${escapeHTML(item.time)}</span></p>
+                    </div>
+                    <button onclick="deleteClass(${index})" class="bg-[#FDF2EE] hover:bg-[#F9E2DA] text-[#C85A3B] text-xs font-bold px-3.5 py-1.5 rounded-xl border border-[#F3D3C8]">Xóa</button>
+                </div>`;
+            });
+            document.getElementById('classList').innerHTML =
+                fullHtml || '<p class="text-sm text-muted-matcha">Chưa có lịch học nào.</p>';
+
+            const weekDates = getWeekDates(calendarReferenceDate);
+            const weekISOSet = new Set(weekDates.map(d => formatDateToISO(d)));
+
+            const weekEvents = [];
+            classes.forEach(c => {
+                if (weekISOSet.has(c.date)) {
+                    weekEvents.push({ type: 'class', date: c.date, time: c.time, title: c.name });
+                }
+            });
+            tasks.forEach(t => {
+                if (t.deadline && weekISOSet.has(t.deadline)) {
+                    weekEvents.push({ type: 'task', date: t.deadline, time: 'Hạn chót', title: t.name, done: t.done });
+                }
+            });
+
+            weekEvents.sort((a, b) => {
+                if (a.date === selectedCalendarDateISO && b.date !== selectedCalendarDateISO) return -1;
+                if (b.date === selectedCalendarDateISO && a.date !== selectedCalendarDateISO) return 1;
+                return a.date.localeCompare(b.date);
+            });
+
+            let dashHtml = '';
+            weekEvents.slice(0, 4).forEach((ev, idx) => {
+                const isSelectedDay = ev.date === selectedCalendarDateISO;
+                const barColor = ev.type === 'task' ? 'bg-[#E07A5F]' : borderColors[idx % borderColors.length];
+                const dayShort = ev.date.slice(5).split('-').reverse().join('/');
+                dashHtml += `
+                <div class="sub-surface flex items-center gap-2.5 ${isSelectedDay ? 'bg-[#E2ECE0] ring-1 ring-[#6B8E67]' : 'bg-[#F7F3E9]'} px-3.5 py-2.5 rounded-2xl border border-[#E5DEC9] transition-all">
+                    <span class="w-1.5 h-6 rounded-full ${barColor} shrink-0"></span>
+                    <span class="text-[11px] font-extrabold text-[#466343] dark:text-[#A8C9A4] shrink-0 notranslate">${dayShort}</span>
+                    <span class="text-xs font-bold text-muted-matcha shrink-0">${escapeHTML(ev.time)}</span>
+                    <span class="text-xs font-extrabold text-heading truncate ${ev.done ? 'line-through opacity-50' : ''}">${escapeHTML(ev.title)}</span>
+                </div>`;
+            });
+            document.getElementById('dashboardClassesList').innerHTML =
+                dashHtml || '<div class="text-center py-6 text-xs font-semibold text-muted-matcha">Không có lịch học hay nhiệm vụ nào trong tuần này.</div>';
+
+            let upcomingHtml = '';
+            classes.slice(0, 3).forEach((item, idx) => {
+                const dotColor = dotColors[idx % dotColors.length];
+                upcomingHtml += `
+                <div class="flex items-center gap-3 text-xs py-1.5 border-b border-[#EDE5D4] last:border-none">
+                    <span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span>
+                    <span class="font-bold text-muted-matcha w-14 shrink-0 truncate notranslate">${escapeHTML(item.date.slice(5))}</span>
+                    <span class="font-extrabold text-heading truncate flex-1">${escapeHTML(item.name)}</span>
+                    <span class="text-muted-matcha shrink-0">(${escapeHTML(item.time)})</span>
+                </div>`;
+            });
+            document.getElementById('upcomingClassesList').innerHTML =
+                upcomingHtml || '<div class="text-center py-3 text-xs font-semibold text-muted-matcha">Chưa có buổi học sắp tới.</div>';
+        }
+
+        // QUẢN LÝ TÀI LIỆU
+        function switchDocInputType(type) {
+            currentDocInputType = type;
+            const linkBtn = document.getElementById('docTypeLinkBtn');
+            const fileBtn = document.getElementById('docTypeFileBtn');
+            const linkInput = document.getElementById('fileLinkInput');
+            const fileInput = document.getElementById('fileUpload');
+
+            if (type === 'link') {
+                linkBtn.classList.add('bg-[#466343]', 'text-white');
+                linkBtn.classList.remove('text-[#4B5E49]', 'dark:text-[#B4C5B3]');
+                fileBtn.classList.remove('bg-[#466343]', 'text-white');
+                fileBtn.classList.add('text-[#4B5E49]', 'dark:text-[#B4C5B3]');
+                linkInput.classList.remove('hidden');
+                fileInput.classList.add('hidden');
+            } else {
+                fileBtn.classList.add('bg-[#466343]', 'text-white');
+                fileBtn.classList.remove('text-[#4B5E49]', 'dark:text-[#B4C5B3]');
+                linkBtn.classList.remove('bg-[#466343]', 'text-white');
+                linkBtn.classList.add('text-[#4B5E49]', 'dark:text-[#B4C5B3]');
+                fileInput.classList.remove('hidden');
+                linkInput.classList.add('hidden');
+            }
+        }
+
+        function addFile() {
+            const name = document.getElementById('fileName').value.trim();
+            if (!name) {
+                showToast('⚠️ Vui lòng nhập tên tài liệu!');
+                return;
+            }
+
+            if (currentDocInputType === 'link') {
+                let url = document.getElementById('fileLinkInput').value.trim();
+                if (!url) {
+                    showToast('⚠️ Vui lòng dán đường dẫn tài liệu!');
+                    return;
+                }
+                if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+                files.unshift({ name, type: 'link', url: url, fileName: url });
+                document.getElementById('fileLinkInput').value = '';
+            } else {
+                const fileInput = document.getElementById('fileUpload');
+                const file = fileInput.files[0];
+                if (!file) {
+                    showToast('⚠️ Vui lòng chọn tệp tài liệu!');
+                    return;
+                }
+                files.unshift({ name, type: 'file', fileName: file.name });
+                fileInput.value = '';
+            }
+
+            document.getElementById('fileName').value = '';
+            saveData();
+            renderFiles();
+            showToast('📚 Đã lưu tài liệu thành công!');
+        }
+
+        function deleteFile(index) {
+            files.splice(index, 1);
+            saveData();
+            renderFiles();
+            showToast('🗑️ Đã xóa tài liệu');
+        }
+
+        function renderFiles() {
+            let html = '';
+            files.forEach((file, index) => {
+                const isLink = file.type === 'link';
+                html += `
+                <div class="sub-surface flex flex-wrap items-center justify-between gap-3 bg-[#F7F3E9] p-4 rounded-2xl border border-[#E5DEC9]">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isLink ? 'bg-[#E2ECE0] text-[#354C33]' : 'bg-[#FDF2EE] text-[#C85A3B]'}">
+                                ${isLink ? '🔗 Link' : '📄 Tệp'}
+                            </span>
+                            <b class="text-sm text-heading truncate">${escapeHTML(file.name)}</b>
+                        </div>
+                        <p class="text-xs text-muted-matcha truncate notranslate">${escapeHTML(file.fileName)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${isLink ? `<a href="${escapeHTML(file.url)}" target="_blank" rel="noopener noreferrer" class="bg-[#E2ECE0] hover:bg-[#D2E2CF] text-[#354C33] text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition-colors">Mở link ↗</a>` : ''}
+                        <button onclick="deleteFile(${index})" class="bg-[#FDF2EE] hover:bg-[#F9E2DA] text-[#C85A3B] text-xs font-bold px-3 py-1.5 rounded-xl">Xóa</button>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('fileList').innerHTML =
+                html || '<p class="text-sm text-muted-matcha">Chưa có tài liệu nào.</p>';
+        }
+
+        // CẬP NHẬT THỐNG KÊ, DONUT, GAMIFICATION XP & STREAK
+        function updateStats() {
+            const total = tasks.length;
+            const done = tasks.filter(t => t.done).length;
+            const left = total - done;
+            const percent = total ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('totalTasks').innerText = total;
+            document.getElementById('completedTasks').innerText = done;
+            document.getElementById('remainingTasks').innerText = left;
+            document.getElementById('percentage').innerText = percent + '%';
+
+            const circumference = 2 * Math.PI * 38;
+            const offset = circumference - (percent / 100) * circumference;
+            document.getElementById('donut-circle').style.strokeDashoffset = offset;
+
+            document.getElementById('statTotal').innerText = total;
+            document.getElementById('statDone').innerText = done;
+            document.getElementById('statPercent').innerText = percent + '%';
+            document.getElementById('analyticsBar').style.width = percent + '%';
+            document.getElementById('analyticsText').innerText = percent + '% hoàn thành';
+
+            const todayStr = getTodayISO();
+            const totalSeconds = studySessions.reduce((acc, s) => acc + (s.seconds || 0), 0);
+            const todaySeconds = studySessions
+                .filter(s => s.date === todayStr)
+                .reduce((acc, s) => acc + (s.seconds || 0), 0);
+            const sessionCount = studySessions.length;
+            const avgSeconds = sessionCount > 0 ? Math.round(totalSeconds / sessionCount) : 0;
+
+            document.getElementById('todayStudyTimeQuick').innerText = formatStudyDuration(todaySeconds);
+            document.getElementById('statTotalStudyTime').innerText = formatStudyDuration(totalSeconds);
+            document.getElementById('statTodayStudyTime').innerText = formatStudyDuration(todaySeconds);
+            document.getElementById('statSessionCount').innerText = sessionCount;
+            document.getElementById('statAvgStudyTime').innerText = formatStudyDuration(avgSeconds);
+
+            // XP & Level
+            const totalXP = (done * 25) + Math.floor(totalSeconds / 60) * 10;
+            const level = Math.floor(totalXP / 100) + 1;
+            const currentLevelXP = totalXP % 100;
+            const uniqueDates = [...new Set(studySessions.map(s => s.date))];
+
+            const levelBadge = document.getElementById('userLevelBadge');
+            const xpBar = document.getElementById('xpProgressBar');
+            const xpText = document.getElementById('userXpText');
+            const streakBadge = document.getElementById('streakCountBadge');
+
+            if (levelBadge) levelBadge.innerText = `Lv.${level}`;
+            if (xpBar) xpBar.style.width = `${currentLevelXP}%`;
+            if (xpText) xpText.innerText = `${totalXP} XP tích lũy`;
+            if (streakBadge) streakBadge.innerText = `${uniqueDates.length} ngày`;
+
+            renderWeeklyStudyCharts();
+        }
+
+        function renderWeeklyStudyCharts() {
+            const now = new Date();
+            const currentDay = now.getDay();
+            const diffToMonday = currentDay === 0 ? -6 : 1 - currentDay;
+            const monday = new Date(now);
+            monday.setDate(now.getDate() + diffToMonday);
+
+            const dayNames = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+            const dailySeconds = [];
+
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(monday);
+                d.setDate(monday.getDate() + i);
+                const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                const sumSec = studySessions
+                    .filter(s => s.date === iso)
+                    .reduce((acc, s) => acc + (s.seconds || 0), 0);
+                dailySeconds.push(sumSec);
+            }
+
+            const maxSec = Math.max(...dailySeconds, 1);
+            const hasAnyData = dailySeconds.some(v => v > 0);
+
+            const miniChart = document.getElementById('miniWeekStudyBars');
+            if (miniChart) {
+                miniChart.innerHTML = dailySeconds.map((sec, idx) => {
+                    const heightPct = hasAnyData && sec > 0 ? Math.max(18, Math.round((sec / maxSec) * 100)) : 14;
+                    const barColor = sec > 0 ? 'bg-[#466343]' : 'bg-[#DCE6DA]';
+                    return `
+                        <div class="flex flex-col items-center justify-end gap-1 flex-1 h-full">
+                            <div class="w-full ${barColor} rounded-t-sm transition-all duration-300" style="height: ${heightPct}%"></div>
+                            <span class="text-[9px] font-bold text-muted-matcha">${dayNames[idx]}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const bigChart = document.getElementById('analyticsStudyChart');
+            if (bigChart) {
+                bigChart.innerHTML = dailySeconds.map((sec, idx) => {
+                    const heightPct = hasAnyData && sec > 0 ? Math.max(12, Math.round((sec / maxSec) * 100)) : 4;
+                    const minsLabel = sec > 0 ? `${Math.max(1, Math.round(sec / 60))}p` : '0p';
+                    const barColor = sec > 0 ? 'bg-gradient-to-t from-[#354C33] to-[#6B8E67]' : 'bg-[#DCE6DA]';
+                    return `
+                        <div class="flex flex-col items-center justify-end h-full gap-1.5">
+                            <span class="text-[11px] font-extrabold text-[#466343] dark:text-[#A8C9A4] notranslate">${minsLabel}</span>
+                            <div class="w-full max-w-[44px] ${barColor} rounded-t-xl transition-all duration-500" style="height: ${heightPct}%"></div>
+                            <span class="text-xs font-extrabold text-heading pt-1">${dayNames[idx]}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ĐỒNG HỒ ĐẾM GIỜ HỌC KHÔNG GIỚI HẠN (STOPWATCH)
+        let stopwatchSeconds = 0;
+        let stopwatchInterval = null;
+        let isStopwatchRunning = false;
+
+        function updateStopwatchDisplay() {
+            const hrs = Math.floor(stopwatchSeconds / 3600).toString().padStart(2, '0');
+            const mins = Math.floor((stopwatchSeconds % 3600) / 60).toString().padStart(2, '0');
+            const secs = (stopwatchSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('stopwatch-display').innerText = `${hrs}:${mins}:${secs}`;
+        }
+
+        function toggleStopwatch() {
+            const icon = document.getElementById('stopwatch-icon');
+            const label = document.getElementById('stopwatch-btn-label');
+            if (isStopwatchRunning) {
+                clearInterval(stopwatchInterval);
+                isStopwatchRunning = false;
+                icon.setAttribute('data-lucide', 'play');
+                if (label) label.innerText = 'Tiếp tục';
+                lucide.createIcons();
+                showToast('⏸️ Đã tạm dừng đếm giờ học');
+            } else {
+                isStopwatchRunning = true;
+                icon.setAttribute('data-lucide', 'pause');
+                if (label) label.innerText = 'Tạm dừng';
+                lucide.createIcons();
+                showToast('⏱️ Bắt đầu phiên học tập trung!');
+                stopwatchInterval = setInterval(() => {
+                    stopwatchSeconds++;
+                    updateStopwatchDisplay();
+                }, 1000);
+            }
+        }
+
+        function saveStudySession() {
+            if (stopwatchSeconds <= 0) {
+                showToast('⚠️ Bạn chưa có thời gian học để lưu!');
+                return;
+            }
+            const recorded = stopwatchSeconds;
+            clearInterval(stopwatchInterval);
+            isStopwatchRunning = false;
+            stopwatchSeconds = 0;
+            updateStopwatchDisplay();
+            document.getElementById('stopwatch-icon').setAttribute('data-lucide', 'play');
+            const label = document.getElementById('stopwatch-btn-label');
+            if (label) label.innerText = 'Bắt đầu';
+            lucide.createIcons();
+
+            studySessions.push({
+                date: getTodayISO(),
+                seconds: recorded
+            });
+            saveData();
+            updateStats();
+            const gainedXP = Math.floor(recorded / 60) * 10;
+            showToast(`🌿 Đã lưu phiên học (${formatStudyDuration(recorded)})${gainedXP > 0 ? ` +${gainedXP} XP` : ''}!`);
+        }
+
+        function resetStopwatch() {
+            clearInterval(stopwatchInterval);
+            isStopwatchRunning = false;
+            stopwatchSeconds = 0;
+            updateStopwatchDisplay();
+            document.getElementById('stopwatch-icon').setAttribute('data-lucide', 'play');
+            const label = document.getElementById('stopwatch-btn-label');
+            if (label) label.innerText = 'Bắt đầu';
+            lucide.createIcons();
+            showToast('🔄 Đã đặt lại đồng hồ về 00:00:00');
+        }
+
+        // QUẢN LÝ MỤC TIÊU
+        function openGoalModal() {
+            document.getElementById('goal-modal').classList.remove('hidden');
+        }
+        function closeGoalModal() {
+            document.getElementById('goal-modal').classList.add('hidden');
+        }
+        function addGoal(e) {
+            e.preventDefault();
+            const title = document.getElementById('goalTitleInput').value.trim();
+            const percent = parseInt(document.getElementById('goalPercentInput').value, 10) || 0;
+            if (!title) return;
+
+            goals.push({ title, percent });
+            document.getElementById('goalTitleInput').value = '';
+            document.getElementById('goalPercentInput').value = 0;
+            document.getElementById('goalPercentPreview').innerText = '0%';
+            saveData();
+            renderGoals();
+            closeGoalModal();
+            showToast('🎯 Đã thêm mục tiêu mới!');
+        }
+        function deleteGoal(index) {
+            goals.splice(index, 1);
+            saveData();
+            renderGoals();
+        }
+        function renderGoals() {
+            let html = '';
+            goals.forEach((g, idx) => {
+                html += `
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-[#E2ECE0] dark:bg-[#233024] text-[#466343] dark:text-[#A8C9A4] flex items-center justify-center shrink-0">
+                        <i data-lucide="sprout" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <p class="text-xs font-bold text-heading truncate">${escapeHTML(g.title)}</p>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-extrabold text-[#466343] dark:text-[#A8C9A4] notranslate">${g.percent}%</span>
+                                <button onclick="deleteGoal(${idx})" class="text-[10px] text-muted-matcha hover:text-[#C85A3B]">✕</button>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 bg-[#E2ECE0] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#466343] rounded-full transition-all duration-500" style="width: ${g.percent}%"></div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('dashboardGoalsList').innerHTML =
+                html || '<div class="text-center py-3 text-xs font-semibold text-muted-matcha">Chưa có mục tiêu nào (0%).</div>';
+            lucide.createIcons();
+        }
+
+        // TÌM KIẾM, CÀI ĐẶT & CHẾ ĐỘ TỐI
+        function searchContent(value) {
+            const keyword = value.toLowerCase();
+            document.querySelectorAll('.task-row').forEach(item => {
+                item.style.display = item.innerText.toLowerCase().includes(keyword) ? 'flex' : 'none';
+            });
+        }
+
+        function toggleDark() {
+            document.body.classList.toggle('dark');
+            showToast(document.body.classList.contains('dark') ? '🌲 Đã bật Dark Forest Matcha Mode' : '🍵 Đã bật Warm Paper Matcha Mode');
+        }
+
+        function saveProfileSettings() {
+            const nameVal = document.getElementById('settingDisplayName').value.trim();
+            const emailVal = document.getElementById('settingEmail').value.trim();
+            if (nameVal) profile.name = nameVal;
+            profile.email = emailVal;
+            saveData();
+            applyProfile();
+            showToast('✅ Đã lưu thông tin cá nhân!');
+        }
+
+        function applyProfile() {
+            const displayName = profile.name || 'Học sinh';
+            document.getElementById('headerUserName').innerText = displayName;
+            document.getElementById('bannerGreeting').innerText =
+                displayName === 'Học sinh' ? 'Xin chào! Chúc bạn học tập tốt' : `Chào ${displayName}, chúc buổi học thật tập trung`;
+            document.getElementById('settingDisplayName').value = profile.name === 'Học sinh' ? '' : profile.name;
+            document.getElementById('settingEmail').value = profile.email || '';
+        }
+
+        function resetAllData() {
+            tasks = [];
+            classes = [];
+            files = [];
+            goals = [];
+            studySessions = [];
+            profile = { name: 'Học sinh', email: '' };
+            calendarReferenceDate = new Date();
+            selectedCalendarDateISO = getTodayISO();
+            localStorage.removeItem('studyhub_tasks');
+            localStorage.removeItem('studyhub_classes');
+            localStorage.removeItem('studyhub_files');
+            localStorage.removeItem('studyhub_goals');
+            localStorage.removeItem('studyhub_sessions');
+            localStorage.removeItem('studyhub_profile');
+            applyProfile();
+            renderWeekDays();
+            renderTasks();
+            renderClasses();
+            renderFiles();
+            renderGoals();
+            resetStopwatch();
+            updateStats();
+            showToast('🔄 Toàn bộ dữ liệu đã được đặt lại về 0!');
+        }
+
+        function toggleNotifications() {
+            document.getElementById('notif-dropdown').classList.toggle('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').innerText = msg;
+            box.classList.remove('-translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('-translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        // KHỞI CHẠY ỨNG DỤNG
+        updateLanguageUI();
+        renderWeekDays();
+        applyProfile();
+        renderTasks();
+        renderClasses();
+        renderFiles();
+        renderGoals();
+        renderSavedMediaLinks();
+        updateStopwatchDisplay();
+    </script>
+</body>
+</html>
